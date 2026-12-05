@@ -288,7 +288,7 @@ const pc=x=>isFinite(x)?(x*100).toFixed(2)+"%":"–";
 const prod=()=>P.find(p=>p[1]===$("sym").value);
 const SYMB={MYR:"RM"};
 function curName(c){try{return new Intl.DisplayNames([LANG==="zh"?"zh-CN":LANG],{type:"currency"}).of(c)}catch(e){return c}}
-function buildCur(){for(const [id,list] of [["capcur",Object.keys(RATES)],["cur",CCUR]]){const el=$(id),v=el.value||s[id];el.innerHTML=list.map(c=>`<option value="${esc(c)}">${esc((c==="MYR"?"RM":c)+" "+curName(c))}</option>`).join("");el.value=list.includes(v)?v:"MYR"}
+function buildCur(){for(const [id,list] of [["capcur",Object.keys(RATES).sort()],["cur",CCUR.slice().sort()]]){const el=$(id),v=el.value||s[id];el.innerHTML=list.map(c=>`<option value="${esc(c)}">${esc(c==="CNH"?t("cur_CNH"):c+" "+curName(c))}</option>`).join("");el.value=list.includes(v)?v:"MYR"}
   $("fxsrc").textContent=t("fx_src",{d:RDATE})}
 buildCur();
 const setFx=()=>{const a=FX[$("cur").value],b=FX[$("capcur").value];if(a&&b)$("fx").value=+(a/b).toFixed(6)};
