@@ -119,7 +119,7 @@ function pickLang(){let saved=null;try{saved=localStorage.getItem("levlang")}cat
 
 let RATES={"MYR": 4.185888, "USD": 1, "SGD": 1.295319, "HKD": 7.834341, "CNH": 6.666485, "CNY": 6.68063, "EUR": 0.923803, "GBP": 0.770747, "JPY": 160.730138, "AUD": 1.518887, "NZD": 1.858641, "CAD": 1.422945, "CHF": 0.852394, "THB": 33.988899, "IDR": 18416.949445, "PHP": 64.086106, "VND": 26075.123819, "INR": 93.068061, "KRW": 1318.70809, "TWD": 33.015518, "BND": 1.295319, "AED": 3.6725, "SAR": 3.75, "BRL": 5.679275, "MXN": 19.7626, "ZAR": 17.40667, "TRY": 50.986011, "RUB": 82.76766, "SEK": 10.375065, "NOK": 9.924084, "DKK": 6.915188, "PLN": 4.107101, "ILS": 3.282727},RDATE="2026-12-05";const CCUR=Object.keys(RATES);const FX={};const mkFx=()=>{for(const k in RATES)FX[k]=RATES.MYR/RATES[k]};mkFx();
 // [交易所, 代号, 名称, 货币, 每1.00价值, 初始保证金, 维持保证金, 报价单位, 备注]
-const P=[
+let P=[
 ["NYMEX","CL",0,"USD",1000,8974,8158,0,-1,0],
 ["NYMEX","QM",0,"USD",500,4331,3937,0,-1,0],
 ["NYMEX","MCL",0,"USD",100,866,787,0,-1,0],
@@ -265,14 +265,14 @@ const P=[
 ["BMD","FSOY",0,"USD",25,1700,1700,12,-1,2]];
 const F=["sym","cur","fx","capcur","cap","price","pp","im","mm","risk","lev","tpp","tp","rnd"];
 // 计算器代号 → 每日更新的价格代号（插针版工作表名）；不在这里的用自己的代号
-const SRC={"CL":"CL","QM":"CL","MCL":"CL","BZ":"BRN","HO":"HO","RB":"RB","NG":"NG","QG":"NG","MNG":"NG","PL":"PL","PA":"PA","NQ":"NDX","MNQ":"NDX","NNQ":"NDX","ES":"SPX","MES":"SPX","NES":"SPX","NKD":"NI225","MNK":"NI225","NIY":"NI225","MNI":"NI225","LE":"LE","GF":"GF","HE":"HE","DC":"DC","BTC":"BTC","MBT":"BTC","ETH":"ETH","MET":"ETH","YM":"DJI","MYM":"DJI","NDOW":"DJI","ZW":"ZW","XW":"ZW","MZW":"ZW","KE":"KE","ZO":"ZO","ZC":"ZC","XC":"ZC","MZC":"ZC","ZR":"ZR","ZS":"ZS","XK":"ZS","MZS":"ZS","ZM":"ZM","MZM":"ZM","ZL":"ZL","MZL":"ZL","TN":"TN","ZB":"ZB","ZN":"ZN","ZF":"ZF","ZT":"ZT","GC":"GC","QO":"GC","MGC":"GC","1OZ":"GC","SI":"SI","QI":"SI","SIL":"SI","HG":"HG","QC":"HG","MHG":"HG","HRC":"HRC","SB":"SB","KC":"KC","CC":"CC","CT":"CT","OJ":"OJ","RS":"RS","SCF":"TSX","IND":"IBOV","WIN":"IBOV","BGI":"BGI","IPC":"ME","B":"BRN","W":"W","RC":"RC","NCF":"NCF","TFM":"TFM","FDAX":"DAX","FDXM":"DAX","FDXS":"DAX","FESX":"FESX","FSXE":"FESX","FSMI":"SMI","FSMS":"SMI","FCE":"CAC40","MFC":"CAC40","FTI":"AEX","MFA":"AEX","ECO":"ECO","FIB":"FTMIB","MIN":"FTMIB","MICR":"FTMIB","IBX":"IBC","MIX":"IBC","OMXS30":"OMXS","ALSI":"SA40","AH":"AH","NI":"NI","ZS2":"ZS2","PB":"PB","SN":"SN","SR":"SR","N225":"NI225","N225M":"NI225","N225MC":"NI225","TPX":"TOPIX","TPXM":"TOPIX","RSS3":"TRB","TX":"TAIEX","MTX":"TAIEX","TMF":"TAIEX","HSI":"HSI","MHI":"HSI","MCH":"MCH","HTI":"HTI","MCA":"MCA","IF":"IF","CN":"CN","NK":"NI225","TWN":"TWN","ST":"STI","SGP":"SGP","NIFTY":"NIFTY","FEF":"TIO","TF":"TF","FCPO":"FCPO","FEPO":"FCPO","FKLI":"KLSE","FKLM":"KLSE","FGLD":"FGLD"};
-const SPOT={"SPX":1,"DJI":1,"NDX":1,"NI225":1,"HSI":1,"KLSE":1,"TSX":1,"IBOV":1,"ME":1,"TAIEX":1,"STI":1,"NIFTY":1,"DAX":1,"CAC40":1,"FTMIB":1,"SMI":1,"AEX":1,"IBC":1,"OMXS":1,"SA40":1};
+let SRC={"CL":"CL","QM":"CL","MCL":"CL","BZ":"BRN","HO":"HO","RB":"RB","NG":"NG","QG":"NG","MNG":"NG","PL":"PL","PA":"PA","NQ":"NDX","MNQ":"NDX","NNQ":"NDX","ES":"SPX","MES":"SPX","NES":"SPX","NKD":"NI225","MNK":"NI225","NIY":"NI225","MNI":"NI225","LE":"LE","GF":"GF","HE":"HE","DC":"DC","BTC":"BTC","MBT":"BTC","ETH":"ETH","MET":"ETH","YM":"DJI","MYM":"DJI","NDOW":"DJI","ZW":"ZW","XW":"ZW","MZW":"ZW","KE":"KE","ZO":"ZO","ZC":"ZC","XC":"ZC","MZC":"ZC","ZR":"ZR","ZS":"ZS","XK":"ZS","MZS":"ZS","ZM":"ZM","MZM":"ZM","ZL":"ZL","MZL":"ZL","TN":"TN","ZB":"ZB","ZN":"ZN","ZF":"ZF","ZT":"ZT","GC":"GC","QO":"GC","MGC":"GC","1OZ":"GC","SI":"SI","QI":"SI","SIL":"SI","HG":"HG","QC":"HG","MHG":"HG","HRC":"HRC","SB":"SB","KC":"KC","CC":"CC","CT":"CT","OJ":"OJ","RS":"RS","SCF":"TSX","IND":"IBOV","WIN":"IBOV","BGI":"BGI","IPC":"ME","B":"BRN","W":"W","RC":"RC","NCF":"NCF","TFM":"TFM","FDAX":"DAX","FDXM":"DAX","FDXS":"DAX","FESX":"FESX","FSXE":"FESX","FSMI":"SMI","FSMS":"SMI","FCE":"CAC40","MFC":"CAC40","FTI":"AEX","MFA":"AEX","ECO":"ECO","FIB":"FTMIB","MIN":"FTMIB","MICR":"FTMIB","IBX":"IBC","MIX":"IBC","OMXS30":"OMXS","ALSI":"SA40","AH":"AH","NI":"NI","ZS2":"ZS2","PB":"PB","SN":"SN","SR":"SR","N225":"NI225","N225M":"NI225","N225MC":"NI225","TPX":"TOPIX","TPXM":"TOPIX","RSS3":"TRB","TX":"TAIEX","MTX":"TAIEX","TMF":"TAIEX","HSI":"HSI","MHI":"HSI","MCH":"MCH","HTI":"HTI","MCA":"MCA","IF":"IF","CN":"CN","NK":"NI225","TWN":"TWN","ST":"STI","SGP":"SGP","NIFTY":"NIFTY","FEF":"TIO","TF":"TF","FCPO":"FCPO","FEPO":"FCPO","FKLI":"KLSE","FKLM":"KLSE","FGLD":"FGLD"};
+let SPOT={"SPX":1,"DJI":1,"NDX":1,"NI225":1,"HSI":1,"KLSE":1,"TSX":1,"IBOV":1,"ME":1,"TAIEX":1,"STI":1,"NIFTY":1,"DAX":1,"CAC40":1,"FTMIB":1,"SMI":1,"AEX":1,"IBC":1,"OMXS":1,"SA40":1};
 let PX=null;
 const D={tpp:15,sym:"FCPO",cur:"MYR",fx:1,capcur:"MYR",cap:100000,price:4019,pp:25,im:10079,mm:8765,risk:100,lev:2,tp:5000,rnd:"round",px:{FCPO:{price:4019,tp:5000}}};
 let s={...D};
 try{const v=JSON.parse(localStorage.getItem("levcalc2")||"null");if(v)s={...D,...v,px:{...D.px,...(v.px||{})}}}catch(e){}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const groups=[...new Set(P.map(p=>p[0]))];
+let groups=[...new Set(P.map(p=>p[0]))];
 function buildSym(){const cur=$("sym").value;$("sym").innerHTML=groups.map(g=>`<optgroup label="${esc(g)}">${P.filter(p=>p[0]===g).map(p=>`<option value="${esc(p[1])}">${esc(p[1]+" "+pn(p))}</option>`).join("")}</optgroup>`).join("")+`<option value="">${esc(t("custom"))}</option>`;if(cur!==undefined)$("sym").value=cur}
 LANG=pickLang();buildSym();
 if(!FX[s.capcur])s.capcur="MYR";if(!FX[s.cur])s.cur="MYR";
@@ -309,6 +309,9 @@ $("im").addEventListener("change",keepMg);$("mm").addEventListener("change",keep
 const keep=()=>{const k=$("sym").value;if(k&&!live(k)){s.px[k]={price:$("price").value,tp:$("tp").value};calc()}};
 $("price").addEventListener("input",()=>{setTp();keep();const p=prod();if(p&&p[5]>0&&p[5]<1&&!s.mg[p[1]])fillMg()});$("tpp").addEventListener("input",()=>{setTp();keep()});$("tp").addEventListener("input",keep);
 note();
+const CBASE="";
+/* 合约清单也从网上拿：以后加减合约，只改 contracts.json，朋友手上的文件也会跟着更新 */
+fetch(CBASE+"contracts.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.P)||!j.P.length)return;P=j.P;if(j.SRC)SRC=j.SRC;if(j.SPOT)SPOT=j.SPOT;if(j.names)for(const l in j.names){if(I18N[l])Object.assign(I18N[l],j.names[l])}groups=[...new Set(P.map(p=>p[0]))];const v=$("sym").value;buildSym();if(v&&P.some(p=>p[1]===v)){$("sym").value=v;fillPrice();note();calc()}else{$("sym").value=P.some(p=>p[1]===v)?v:"FCPO";$("sym").dispatchEvent(new Event("change"))}}).catch(()=>{});
 fetch("prices.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;PX=j;fillPrice();{const p=prod();if(p&&p[5]>0&&p[5]<1&&!s.mg[p[1]])fillMg()}note();calc()}).catch(()=>{});
 function plan(c,L,force){
   const lotsRaw=force??c.riskCap/(c.cv/L);
