@@ -137,9 +137,6 @@ const P=[
 ["CME","ES",0,"USD",50,28076,25524,4,-1,0],
 ["CME","MES",0,"USD",5,2807,2552,4,-1,0],
 ["CME","NES",0,"USD",0.5,280,255,4,-1,0],
-["CME","RTY",0,"USD",50,11890,10809,4,-1,0],
-["CME","M2K",0,"USD",5,1189,1081,4,-1,0],
-["CME","N2K",0,"USD",0.5,119,108,4,-1,0],
 ["CME","NKD",0,"USD",5,28754,26140,4,1,0],
 ["CME","MNK",0,"USD",0.5,2875,2614,4,-1,0],
 ["CME","NIY",0,"JPY",500,2924680,2658800,4,1,0],
@@ -198,7 +195,6 @@ const P=[
 ["B3","WIN",0,"BRL",0.2,7153,6220,4,-1,1],
 ["B3","BGI",0,"BRL",330,8692,7558,20,-1,1],
 ["MexDer","IPC",0,"MXN",10,66363,57706,4,-1,1],
-["ICE EU","Z",0,"GBP",10,7806,6787,4,-1,1],
 ["ICE EU","B",0,"USD",1000,18750,15000,0,-1,1],
 ["ICE EU","W",0,"USD",50,2489,2164,12,-1,1],
 ["ICE EU","RC",0,"USD",10,4323,3759,12,-1,1],
@@ -257,7 +253,6 @@ const P=[
 ["SGX","TF",0,"USD",50,1211,1053,15,-1,1],
 ["HNX","VN30F",0,"VND",100000,0,0,4,14,3],
 ["TFEX","S50",0,"THB",200,0,0,4,15,3],
-["ASX","AP",0,"AUD",25,18104,15743,4,-1,1],
 ["BMD","FCPO",0,"MYR",25,10079,8765,11,-1,1],
 ["BMD","FEPO",0,"MYR",25,8000,8000,11,-1,2],
 ["BMD","FKLI",0,"MYR",50,4600,4000,4,-1,1],
@@ -270,8 +265,8 @@ const P=[
 ["BMD","FSOY",0,"USD",25,1700,1700,12,-1,2]];
 const F=["sym","cur","fx","capcur","cap","price","pp","im","mm","risk","lev","tpp","tp","rnd"];
 // 计算器代号 → 每日更新的价格代号（插针版工作表名）；不在这里的用自己的代号
-const SRC={"CL":"CL","QM":"CL","MCL":"CL","BZ":"BRN","HO":"HO","RB":"RB","NG":"NG","QG":"NG","MNG":"NG","PL":"PL","PA":"PA","NQ":"NDX","MNQ":"NDX","NNQ":"NDX","ES":"SPX","MES":"SPX","NES":"SPX","RTY":"RTY","M2K":"RTY","N2K":"RTY","NKD":"NI225","MNK":"NI225","NIY":"NI225","MNI":"NI225","LE":"LE","GF":"GF","HE":"HE","DC":"DC","BTC":"BTC","MBT":"BTC","ETH":"ETH","MET":"ETH","YM":"DJI","MYM":"DJI","NDOW":"DJI","ZW":"ZW","XW":"ZW","MZW":"ZW","KE":"KE","ZO":"ZO","ZC":"ZC","XC":"ZC","MZC":"ZC","ZR":"ZR","ZS":"ZS","XK":"ZS","MZS":"ZS","ZM":"ZM","MZM":"ZM","ZL":"ZL","MZL":"ZL","TN":"TN","ZB":"ZB","ZN":"ZN","ZF":"ZF","ZT":"ZT","GC":"GC","QO":"GC","MGC":"GC","1OZ":"GC","SI":"SI","QI":"SI","SIL":"SI","HG":"HG","QC":"HG","MHG":"HG","HRC":"HRC","SB":"SB","KC":"KC","CC":"CC","CT":"CT","OJ":"OJ","RS":"RS","SCF":"TSX","IND":"IBOV","WIN":"IBOV","BGI":"BGI","IPC":"ME","Z":"UK100","B":"BRN","W":"W","RC":"RC","NCF":"NCF","TFM":"TFM","FDAX":"DAX","FDXM":"DAX","FDXS":"DAX","FESX":"FESX","FSXE":"FESX","FSMI":"SMI","FSMS":"SMI","FCE":"CAC40","MFC":"CAC40","FTI":"AEX","MFA":"AEX","ECO":"ECO","FIB":"FTMIB","MIN":"FTMIB","MICR":"FTMIB","IBX":"IBC","MIX":"IBC","OMXS30":"OMXS","ALSI":"SA40","AH":"AH","NI":"NI","ZS2":"ZS2","PB":"PB","SN":"SN","SR":"SR","N225":"NI225","N225M":"NI225","N225MC":"NI225","TPX":"TOPIX","TPXM":"TOPIX","RSS3":"TRB","TX":"TAIEX","MTX":"TAIEX","TMF":"TAIEX","HSI":"HSI","MHI":"HSI","MCH":"MCH","HTI":"HTI","MCA":"MCA","IF":"IF","CN":"CN","NK":"NI225","TWN":"TWN","ST":"STI","SGP":"SGP","NIFTY":"NIFTY","FEF":"TIO","TF":"TF","AP":"ASX","FCPO":"FCPO","FEPO":"FCPO","FKLI":"KLSE","FKLM":"KLSE","FGLD":"FGLD"};
-const SPOT={"SPX":1,"DJI":1,"NDX":1,"NI225":1,"HSI":1,"KLSE":1,"TSX":1,"IBOV":1,"ME":1,"TAIEX":1,"STI":1,"NIFTY":1,"ASX":1,"UK100":1,"DAX":1,"CAC40":1,"FTMIB":1,"SMI":1,"AEX":1,"IBC":1,"OMXS":1,"SA40":1};
+const SRC={"CL":"CL","QM":"CL","MCL":"CL","BZ":"BRN","HO":"HO","RB":"RB","NG":"NG","QG":"NG","MNG":"NG","PL":"PL","PA":"PA","NQ":"NDX","MNQ":"NDX","NNQ":"NDX","ES":"SPX","MES":"SPX","NES":"SPX","NKD":"NI225","MNK":"NI225","NIY":"NI225","MNI":"NI225","LE":"LE","GF":"GF","HE":"HE","DC":"DC","BTC":"BTC","MBT":"BTC","ETH":"ETH","MET":"ETH","YM":"DJI","MYM":"DJI","NDOW":"DJI","ZW":"ZW","XW":"ZW","MZW":"ZW","KE":"KE","ZO":"ZO","ZC":"ZC","XC":"ZC","MZC":"ZC","ZR":"ZR","ZS":"ZS","XK":"ZS","MZS":"ZS","ZM":"ZM","MZM":"ZM","ZL":"ZL","MZL":"ZL","TN":"TN","ZB":"ZB","ZN":"ZN","ZF":"ZF","ZT":"ZT","GC":"GC","QO":"GC","MGC":"GC","1OZ":"GC","SI":"SI","QI":"SI","SIL":"SI","HG":"HG","QC":"HG","MHG":"HG","HRC":"HRC","SB":"SB","KC":"KC","CC":"CC","CT":"CT","OJ":"OJ","RS":"RS","SCF":"TSX","IND":"IBOV","WIN":"IBOV","BGI":"BGI","IPC":"ME","B":"BRN","W":"W","RC":"RC","NCF":"NCF","TFM":"TFM","FDAX":"DAX","FDXM":"DAX","FDXS":"DAX","FESX":"FESX","FSXE":"FESX","FSMI":"SMI","FSMS":"SMI","FCE":"CAC40","MFC":"CAC40","FTI":"AEX","MFA":"AEX","ECO":"ECO","FIB":"FTMIB","MIN":"FTMIB","MICR":"FTMIB","IBX":"IBC","MIX":"IBC","OMXS30":"OMXS","ALSI":"SA40","AH":"AH","NI":"NI","ZS2":"ZS2","PB":"PB","SN":"SN","SR":"SR","N225":"NI225","N225M":"NI225","N225MC":"NI225","TPX":"TOPIX","TPXM":"TOPIX","RSS3":"TRB","TX":"TAIEX","MTX":"TAIEX","TMF":"TAIEX","HSI":"HSI","MHI":"HSI","MCH":"MCH","HTI":"HTI","MCA":"MCA","IF":"IF","CN":"CN","NK":"NI225","TWN":"TWN","ST":"STI","SGP":"SGP","NIFTY":"NIFTY","FEF":"TIO","TF":"TF","FCPO":"FCPO","FEPO":"FCPO","FKLI":"KLSE","FKLM":"KLSE","FGLD":"FGLD"};
+const SPOT={"SPX":1,"DJI":1,"NDX":1,"NI225":1,"HSI":1,"KLSE":1,"TSX":1,"IBOV":1,"ME":1,"TAIEX":1,"STI":1,"NIFTY":1,"DAX":1,"CAC40":1,"FTMIB":1,"SMI":1,"AEX":1,"IBC":1,"OMXS":1,"SA40":1};
 let PX=null;
 const D={tpp:15,sym:"FCPO",cur:"MYR",fx:1,capcur:"MYR",cap:100000,price:4019,pp:25,im:10079,mm:8765,risk:100,lev:2,tp:5000,rnd:"round",px:{FCPO:{price:4019,tp:5000}}};
 let s={...D};
