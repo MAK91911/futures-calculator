@@ -13,7 +13,7 @@
    COLOUR and TYPE: 铝灰底、黑字、橙色指针；Geist + Noto Sans SC
    LAYOUT: 顶栏搜索和参数；说明；报告；几排仪表；品种页是图表 + 月份统计 */
 :root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#f7f7f8,#1d1f22);--ink:light-dark(#111214,#eceef0);--mute:light-dark(#62666d,#9aa0a8);--line:light-dark(#cfd2d6,#30343a);--acc:#ff4f00;--up:light-dark(#0b7a43,#3cc47c);--dn:light-dark(#c8321e,#ff6b55)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}:root[data-ft=light]{color-scheme:light!important}:root[data-ft=dark]{color-scheme:dark!important}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
@@ -53,6 +53,7 @@ header .btn{background:#26282c;color:#fff;border-color:#444}header select.btn{fo
   <button class="btn" id="rBtn" data-t="makeRep">生成报告</button>
   <a class="btn" href="https://mak91911.github.io/futures-calculator/" target="_blank" rel="noopener" data-t="calc">杠杆计算器</a>
   <select class="btn" id="langSel" aria-label="Language / 语言"><option value="zh">简体中文</option><option value="hant">繁體中文</option><option value="en">English</option></select>
+  <select class="btn" id="themeSel" aria-label="主题 / Theme"><option value="auto"></option><option value="light"></option><option value="dark"></option></select>
 </div></header>
 <div id="pbar"><div class="wrap" id="pline"></div><div class="wrap" id="ppanel">
   <div class="pgrid" style="max-width:420px"><div><label for="i_mar" data-t="l_mar"></label><input id="i_mar" type="number" step="0.5" min="1" max="20"></div></div>
@@ -202,7 +203,7 @@ const TX={zh:{title:'期货系统',asof:'数据到 {d}',search:'查品种：代�
  h_ytr:'年线交易（回测）',s_ytr:'假设每年第一天开盘买进（开盘价 ≤ 上一年年线 EMA10 的 {e}%，而且 ≤ 10 年最低价的 {l}%；涨 {tp}% 卖出）。',
  src:'价格来源：{s} 日线（{ex}）。历史统计，不构成投资建议。',
  h_rep:'系统报告',copy:'复制文字',copied:'已复制',copyFail:'复制不了',calcing:'计算中…',dl:'下载历史数据 {a}/{b}（{m} MB）',recalc:'按新参数重算中…',loadFail:'数据载入失败，请刷新。',
- rp_s1:'系统 1：插针系统',rp_s2:'系统 2：年线系统',noLook:'不看',rp_par:'参数：10 年最低价的 {r}% · TP 涨 {tp}% · 杠杆：资金的 {m} 倍',rp_par2:'参数：开盘价 ≤ 上一年年线 EMA10 的价格 {e} · ≤ 10 年最低价的 {l}% · TP 涨 {tp}% · 杠杆：资金的 {m} 倍',rp_tot:'总计：{n} 笔，TP {w} · CL {l}',
+ th_auto:'外观：跟随系统',th_light:'外观：浅色',th_dark:'外观：深色',rp_s1:'系统 1：插针系统',rp_s2:'系统 2：年线系统',noLook:'不看',rp_par:'参数：10 年最低价的 {r}% · TP 涨 {tp}% · 杠杆：资金的 {m} 倍',rp_par2:'参数：开盘价 ≤ 上一年年线 EMA10 的价格 {e} · ≤ 10 年最低价的 {l}% · TP 涨 {tp}% · 杠杆：资金的 {m} 倍',rp_tot:'总计：{n} 笔，TP {w} · CL {l}',
  rp:['总交易次数','TP 次数','CL 次数','未结束（持仓中）','TP 率（TP ÷ 总笔数）','CL 率（CL ÷ 总笔数）','一年内 TP 次数','一年内 TP 率','超过一年才 TP（笔）','最长持仓（交易日）','最大浮亏（持仓期间最低价 ÷ 进场价 − 1）','没有交易年数（{a}–{b}，共 {n} 年）','没有交易的品种'],
  rp_per:'各品种',rp_cols:['品种','TP','CL','持仓中','最长持仓(日)','最大浮亏'],rp_foot:'历史统计，不构成投资建议。',
  addHelp:'写下 TradingView 代码，Claude 每天更新时会读到这里，问过你之后把历史数据下载进来、算好再出现在系统里。',tvCode:'TradingView 代码',cnName:'中文名',noteOpt:'备注（可不填）',close:'关闭',send:'送出',
@@ -237,7 +238,7 @@ en:{title:'Futures system',asof:'Data to {d}',search:'Find: code or name',params
  h_ytr:'Yearly trades (backtest)',s_ytr:'Assumes a buy at each year’s first open (open ≤ {e}% of last year’s yearly EMA10 and ≤ {l}% of the 10-year low; sell at +{tp}%).',
  src:'Prices: {s} daily ({ex}). Historical statistics, not investment advice.',
  h_rep:'System report',copy:'Copy text',copied:'Copied',copyFail:'Copy failed',calcing:'Calculating…',dl:'Downloading history {a}/{b} ({m} MB)',recalc:'Recalculating…',loadFail:'Could not load data. Please refresh.',
- rp_s1:'System 1: Low alert',rp_s2:'System 2: Yearly alert',noLook:'ignored',rp_par:'Settings: {r}% of 10-year low · TP +{tp}% · Leverage {m}× capital',rp_par2:'Settings: open ≤ last year’s yearly EMA10 price {e} · ≤ {l}% of 10-year low · TP +{tp}% · Leverage {m}× capital',rp_tot:'Total: {n} trades, TP {w} · CL {l}',
+ th_auto:'Theme: auto',th_light:'Theme: light',th_dark:'Theme: dark',rp_s1:'System 1: Low alert',rp_s2:'System 2: Yearly alert',noLook:'ignored',rp_par:'Settings: {r}% of 10-year low · TP +{tp}% · Leverage {m}× capital',rp_par2:'Settings: open ≤ last year’s yearly EMA10 price {e} · ≤ {l}% of 10-year low · TP +{tp}% · Leverage {m}× capital',rp_tot:'Total: {n} trades, TP {w} · CL {l}',
  rp:['Total trades','TP','CL','Still open','TP rate','CL rate','TP within one year','TP within one year (rate)','TP after more than a year','Longest hold (trading days)','Largest drawdown (lowest ÷ entry − 1)','Years without trades ({a}–{b}, {n} years)','Products without trades'],
  rp_per:'By product',rp_cols:['Product','TP','CL','Open','Longest hold (days)','Largest drawdown'],rp_foot:'Historical statistics, not investment advice.',
  addHelp:'Enter a TradingView code. Claude reads these during the daily update and, after checking with you, adds the history to the system.',tvCode:'TradingView code',cnName:'Name',noteOpt:'Note (optional)',close:'Close',send:'Send',
@@ -273,14 +274,16 @@ en:{title:'Futures system',asof:'Data to {d}',search:'Find: code or name',params
  h_ytr:'年線交易（回測）',s_ytr:'假設每年第一天開盤買進（開盤價 ≤ 上一年年線 EMA10 的 {e}%，而且 ≤ 10 年最低價的 {l}%；漲 {tp}% 賣出）。',
  src:'價格來源：{s} 日線（{ex}）。歷史統計，不構成投資建議。',
  h_rep:'系統報告',copy:'複製文字',copied:'已複製',copyFail:'複製不了',calcing:'計算中…',dl:'下載歷史資料 {a}/{b}（{m} MB）',recalc:'按新參數重算中…',loadFail:'資料載入失敗，請重新整理。',
- rp_s1:'系統 1：插針系統',rp_s2:'系統 2：年線系統',noLook:'不看',rp_par:'參數：10 年最低價的 {r}% · TP 漲 {tp}% · 槓桿：資金的 {m} 倍',rp_par2:'參數：開盤價 ≤ 上一年年線 EMA10 的價格 {e} · ≤ 10 年最低價的 {l}% · TP 漲 {tp}% · 槓桿：資金的 {m} 倍',rp_tot:'總計：{n} 筆，TP {w} · CL {l}',
+ th_auto:'外觀：跟隨系統',th_light:'外觀：淺色',th_dark:'外觀：深色',rp_s1:'系統 1：插針系統',rp_s2:'系統 2：年線系統',noLook:'不看',rp_par:'參數：10 年最低價的 {r}% · TP 漲 {tp}% · 槓桿：資金的 {m} 倍',rp_par2:'參數：開盤價 ≤ 上一年年線 EMA10 的價格 {e} · ≤ 10 年最低價的 {l}% · TP 漲 {tp}% · 槓桿：資金的 {m} 倍',rp_tot:'總計：{n} 筆，TP {w} · CL {l}',
  rp:['總交易次數','TP 次數','CL 次數','未結束（持倉中）','TP 率（TP ÷ 總筆數）','CL 率（CL ÷ 總筆數）','一年內 TP 次數','一年內 TP 率','超過一年才 TP（筆）','最長持倉（交易日）','最大浮虧（持倉期間最低價 ÷ 進場價 − 1）','沒有交易年數（{a}–{b}，共 {n} 年）','沒有交易的品種'],
  rp_per:'各品種',rp_cols:['品種','TP','CL','持倉中','最長持倉(日)','最大浮虧'],rp_foot:'歷史統計，不構成投資建議。',
  addHelp:'寫下 TradingView 代碼，Claude 每天更新時會讀到這裡，問過你之後把歷史資料下載進來、算好再出現在系統裡。',tvCode:'TradingView 代碼',cnName:'中文名',noteOpt:'備註（可不填）',close:'關閉',send:'送出',
  noDb:'這裡暫時不能存請求，直接在對話裡告訴 Claude 就好。',noReq:'還沒有請求。',readFail:'讀不到請求列表。',sent:'已送出：{c}',sendFail:'送不出去：{e}',noDb2:'這裡存不了，請在對話裡告訴 Claude：{c}',waiting:'等待處理',
  noHit:'沒有這個品種。可以按“加新品種”。',notFound:'找不到 {s}',loading:'載入中…'};/*/HANT*/
 let LANG='zh';try{LANG=localStorage.getItem('futlang')||'zh'}catch(e){}if(!TX[LANG])LANG='zh';
-var I18={};const TL=s=>(LANG!=='zh'&&I18[LANG]&&I18[LANG][s])||s;
+var I18={};let THEME='auto';try{THEME=localStorage.getItem('futtheme')||'auto'}catch(e){}
+function setTheme(){if(THEME==='auto')document.documentElement.removeAttribute('data-ft');else document.documentElement.setAttribute('data-ft',THEME)}setTheme();
+const TL=s=>(LANG!=='zh'&&I18[LANG]&&I18[LANG][s])||s;
 const SEP=()=>LANG==='en'?', ':'、';const t=(k,v={})=>{let s=(TX[LANG][k]??TX.zh[k]??k);return typeof s==='string'?s.replace(/\{(\w+)\}/g,(m,x)=>v[x]??''):s};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -418,9 +421,10 @@ $('apply').onclick=()=>{for(const k of ['mar','risk','tp','yema','ylow','ytp']){
   if(PR.mar<1)PR.mar=1;if(PR.tp<=0)PR.tp=DEF.tp;if(PR.risk<100)PR.risk=100;if(PR.ytp<=0)PR.ytp=DEF.ytp;try{localStorage.setItem('futp2',JSON.stringify(PR))}catch(e){}showP();$('ppanel').classList.remove('open');recompute()};
 $('reset').onclick=()=>{PR={...DEF};try{localStorage.removeItem('futp2')}catch(e){}showP();recompute()};
 // ---------- 语言 ----------
-function applyLang(){document.documentElement.lang=LANG==='en'?'en':LANG==='hant'?'zh-Hant':'zh-Hans';document.title=t('title');$('langSel').value=LANG;
+function applyLang(){document.documentElement.lang=LANG==='en'?'en':LANG==='hant'?'zh-Hant':'zh-Hans';document.title=t('title');$('langSel').value=LANG;[...$('themeSel').options].forEach(o=>o.textContent=t('th_'+o.value));$('themeSel').value=THEME;
   for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t);
   for(const e of document.querySelectorAll('[data-tp]'))e.placeholder=t(e.dataset.tp);showP()}
+$('themeSel').onchange=e=>{THEME=e.target.value;try{localStorage.setItem('futtheme',THEME)}catch(_){}setTheme();if(D&&V){renderDash();route()}};
 $('langSel').onchange=e=>{LANG=e.target.value;try{localStorage.setItem('futlang',LANG)}catch(e){}applyLang();loadNotes();if(D&&V){renderDash();route()}};
 // ---------- 搜索 ----------
 const q=$('q'),hits=$('hits');let list=[];
