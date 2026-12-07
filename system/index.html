@@ -174,9 +174,9 @@ dialog input{width:100%;height:44px;border:1px solid var(--line);border-radius:8
 {
 // ---------- 文字（中文 / English） ----------
 const TX={zh:{title:'期货系统',asof:'数据到 {d}',search:'查品种：代号或中文名',params:'参数',makeRep:'生成报告',calc:'杠杆计算器',add:'加新品种',
- pl_pin:'插针：10 年最低价的 {r}%，TP 涨 {tp}%',pl_year:'年线：EMA10 的 {e}、10 年最低价的 {l}%，TP 涨 {tp}%',pl_risk:'插针：10 年最低价的 {v}%',pl_tp:'TP：涨 {v}%',pl_ema:'年线：EMA10 的 {v}',pl_emaOff:'年线：不看',pl_mar:'杠杆：资金的 {v} 倍',off:'不用',
- l_risk:'插针：10 年最低价的 ?%',l_tp:'TP：涨 ?% 卖出',l_ema:'年线 EMA10 的 ?%（0 = 不看年线）',l_mar:'杠杆：资金的几倍（两个系统共用）',
- pGroup:'插针系统',yGroup:'年线系统（每年第一天开盘提醒）',l_yema:'开盘价 ≤ 上一年年线 EMA10 的 ?%（0 = 不看）',l_ylow:'开盘价 ≤ 10 年最低价的 ?%',l_ytp:'TP：涨 ?% 卖出',pHelp:'改参数要先下载全部历史数据（约 10 MB），第一次会慢一点。',apply:'套用',reset:'恢复默认',
+ pl_pin:'系统 1 插针：10 年最低价的 {r}%，TP 涨 {tp}%',pl_year:'系统 2 年线：上一年年线 EMA10 的价格 {e}，10 年最低价的 {l}%，TP 涨 {tp}%',pl_risk:'插针：10 年最低价的 {v}%',pl_tp:'TP：涨 {v}%',pl_ema:'年线：EMA10 的 {v}',pl_emaOff:'年线：不看',pl_mar:'杠杆：资金的 {v} 倍',off:'不用',
+ l_risk:'插针：10 年最低价的 ?%',l_tp:'TP：涨 ?% 卖出',l_ema:'上一年年线 EMA10 的价格 ?%（0 = 不看）',l_mar:'杠杆：资金的几倍（两个系统共用）',
+ pGroup:'系统 1：插针系统',yGroup:'系统 2：年线系统（每年第一天开盘提醒）',l_yema:'开盘价 ≤ 上一年年线 EMA10 的价格 ?%（0 = 不看）',l_ylow:'开盘价 ≤ 10 年最低价的 ?%',l_ytp:'TP：涨 ?% 卖出',pHelp:'改参数要先下载全部历史数据（约 10 MB），第一次会慢一点。',apply:'套用',reset:'恢复默认',
  ex1:'<b>插针提醒是什么？</b> 每个品种看过去 10 年（2520 个交易日）里最低的价格，叫“10 年最低价”。某一天的最低价跌到 10 年最低价的 {r}% 以内（很接近 10 年低点），系统就提醒你：价格已经到了你设的低位。要不要买、什么时候买，由你自己决定，继续等也可以。下面的回测是假设第二天开盘买进、涨 {tp}% 卖出（TP）算出来的历史结果。{ema}',
  exEma:'另外，那一年的开盘价要低于上一年年线 EMA10 的 {e}% 才算。',
  ex2:'<b>年线 EMA10</b>：用每年最后的收盘价算出的 10 年平均线（EMA），用来看价格是不是比长期平均便宜。<b>年线提醒</b>：每年第一天开盘，如果开盘价不高于上一年年线 EMA10 的 {e}%，也不高于 10 年最低价的 {l}%，系统就提醒（回测假设那天开盘买进，涨 {tp}% 卖出）。',
@@ -202,16 +202,16 @@ const TX={zh:{title:'期货系统',asof:'数据到 {d}',search:'查品种：代�
  h_ytr:'年线交易（回测）',s_ytr:'假设每年第一天开盘买进（开盘价 ≤ 上一年年线 EMA10 的 {e}%，而且 ≤ 10 年最低价的 {l}%；涨 {tp}% 卖出）。',
  src:'价格来源：{s} 日线（{ex}）。历史统计，不构成投资建议。',
  h_rep:'系统报告',copy:'复制文字',copied:'已复制',copyFail:'复制不了',calcing:'计算中…',dl:'下载历史数据 {a}/{b}（{m} MB）',recalc:'按新参数重算中…',loadFail:'数据载入失败，请刷新。',
- rp_s1:'系统 1：插针系统',rp_s2:'系统 2：年线系统',noLook:'不看',rp_par:'参数：10 年最低价的 {r}% · TP 涨 {tp}% · 上一年年线 EMA10 的价格 {e} · 杠杆：资金的 {m} 倍',rp_par2:'参数：开盘价 ≤ 上一年年线 EMA10 的价格 {e} · ≤ 10 年最低价的 {l}% · TP 涨 {tp}% · 杠杆：资金的 {m} 倍',rp_tot:'总计：{n} 笔，W {w} · L {l}',
+ rp_s1:'系统 1：插针系统',rp_s2:'系统 2：年线系统',noLook:'不看',rp_par:'参数：10 年最低价的 {r}% · TP 涨 {tp}% · 杠杆：资金的 {m} 倍',rp_par2:'参数：开盘价 ≤ 上一年年线 EMA10 的价格 {e} · ≤ 10 年最低价的 {l}% · TP 涨 {tp}% · 杠杆：资金的 {m} 倍',rp_tot:'总计：{n} 笔，TP {w} · CL {l}',
  rp:['总交易次数','TP 次数','CL 次数','未结束（持仓中）','TP 率（TP ÷ 总笔数）','CL 率（CL ÷ 总笔数）','一年内 TP 次数','一年内 TP 率','超过一年才 TP（笔）','最长持仓（交易日）','最大浮亏（持仓期间最低价 ÷ 进场价 − 1）','没有交易年数（{a}–{b}，共 {n} 年）','没有交易的品种'],
- rp_per:'各品种',rp_cols:['品种','W','L','持仓中','最长持仓(日)','最大浮亏'],rp_foot:'历史统计，不构成投资建议。',
+ rp_per:'各品种',rp_cols:['品种','TP','CL','持仓中','最长持仓(日)','最大浮亏'],rp_foot:'历史统计，不构成投资建议。',
  addHelp:'写下 TradingView 代码，Claude 每天更新时会读到这里，问过你之后把历史数据下载进来、算好再出现在系统里。',tvCode:'TradingView 代码',cnName:'中文名',noteOpt:'备注（可不填）',close:'关闭',send:'送出',
  noDb:'这里暂时不能存请求，直接在对话里告诉 Claude 就好。',noReq:'还没有请求。',readFail:'读不到请求列表。',sent:'已送出：{c}',sendFail:'送不出去：{e}',noDb2:'这里存不了，请在对话里告诉 Claude：{c}',waiting:'等待处理',
  noHit:'没有这个品种。可以按“加新品种”。',notFound:'找不到 {s}',loading:'载入中…'},
 en:{title:'Futures system',asof:'Data to {d}',search:'Find: code or name',params:'Settings',makeRep:'Report',calc:'Leverage calculator',add:'Add product',
- pl_pin:'Low alert: {r}% of 10-year low, TP +{tp}%',pl_year:'Yearly: {e} of EMA10, {l}% of 10-year low, TP +{tp}%',pl_risk:'Low alert: {v}% of 10-year low',pl_tp:'TP: +{v}%',pl_ema:'Yearly: {v} of EMA10',pl_emaOff:'Yearly: off',pl_mar:'Leverage: {v}× capital',off:'off',
- l_risk:'Low alert: ?% of the 10-year low',l_tp:'TP: sell at +?%',l_ema:'?% of yearly EMA10 (0 = ignore)',l_mar:'Leverage: times your capital (both systems)',
- pGroup:'10-year-low alert',yGroup:'Yearly alert (checked at each year’s first open)',l_yema:'Open ≤ ?% of last year’s yearly EMA10 (0 = ignore)',l_ylow:'Open ≤ ?% of the 10-year low',l_ytp:'TP: sell at +?%',pHelp:'Changing settings downloads all price history first (about 10 MB), so the first time is slower.',apply:'Apply',reset:'Reset',
+ pl_pin:'System 1 Low alert: {r}% of 10-year low, TP +{tp}%',pl_year:'System 2 Yearly: last year’s yearly EMA10 price {e}, {l}% of 10-year low, TP +{tp}%',pl_risk:'Low alert: {v}% of 10-year low',pl_tp:'TP: +{v}%',pl_ema:'Yearly: {v} of EMA10',pl_emaOff:'Yearly: off',pl_mar:'Leverage: {v}× capital',off:'off',
+ l_risk:'Low alert: ?% of the 10-year low',l_tp:'TP: sell at +?%',l_ema:'?% of last year’s yearly EMA10 price (0 = ignore)',l_mar:'Leverage: times your capital (both systems)',
+ pGroup:'System 1: Low alert',yGroup:'System 2: Yearly alert (checked at each year’s first open)',l_yema:'Open ≤ ?% of last year’s yearly EMA10 price (0 = ignore)',l_ylow:'Open ≤ ?% of the 10-year low',l_ytp:'TP: sell at +?%',pHelp:'Changing settings downloads all price history first (about 10 MB), so the first time is slower.',apply:'Apply',reset:'Reset',
  ex1:'<b>What is a low alert?</b> For each product we take the lowest price of the past 10 years (2,520 trading days), the “10-year low”. When a day’s low falls to {r}% of that 10-year low or below, the system alerts you that the price has reached the low zone you chose. Whether and when to buy is your decision; you can also keep waiting. The backtest below assumes a buy at the next day’s open and a sale at +{tp}% (TP). {ema}',
  exEma:'Also, that year’s opening price must be below {e}% of the previous year’s yearly EMA10.',
  ex2:'<b>Yearly EMA10</b>: a 10-year average (EMA) of each year’s last close, to see whether the price is cheap against the long-run average. <b>Yearly alert</b>: on the first day of each year, if the open is at most {e}% of last year’s yearly EMA10 and at most {l}% of the 10-year low, the system alerts you (the backtest assumes a buy at that open and a sale at +{tp}%).',
@@ -237,16 +237,17 @@ en:{title:'Futures system',asof:'Data to {d}',search:'Find: code or name',params
  h_ytr:'Yearly trades (backtest)',s_ytr:'Assumes a buy at each year’s first open (open ≤ {e}% of last year’s yearly EMA10 and ≤ {l}% of the 10-year low; sell at +{tp}%).',
  src:'Prices: {s} daily ({ex}). Historical statistics, not investment advice.',
  h_rep:'System report',copy:'Copy text',copied:'Copied',copyFail:'Copy failed',calcing:'Calculating…',dl:'Downloading history {a}/{b} ({m} MB)',recalc:'Recalculating…',loadFail:'Could not load data. Please refresh.',
- rp_s1:'System 1: Low alert',rp_s2:'System 2: Yearly alert',noLook:'ignored',rp_par:'Settings: {r}% of 10-year low · TP +{tp}% · last year’s yearly EMA10 price {e} · Leverage {m}× capital',rp_par2:'Settings: open ≤ last year’s yearly EMA10 price {e} · ≤ {l}% of 10-year low · TP +{tp}% · Leverage {m}× capital',rp_tot:'Total: {n} trades, W {w} · L {l}',
+ rp_s1:'System 1: Low alert',rp_s2:'System 2: Yearly alert',noLook:'ignored',rp_par:'Settings: {r}% of 10-year low · TP +{tp}% · Leverage {m}× capital',rp_par2:'Settings: open ≤ last year’s yearly EMA10 price {e} · ≤ {l}% of 10-year low · TP +{tp}% · Leverage {m}× capital',rp_tot:'Total: {n} trades, TP {w} · CL {l}',
  rp:['Total trades','TP','CL','Still open','TP rate','CL rate','TP within one year','TP within one year (rate)','TP after more than a year','Longest hold (trading days)','Largest drawdown (lowest ÷ entry − 1)','Years without trades ({a}–{b}, {n} years)','Products without trades'],
- rp_per:'By product',rp_cols:['Product','W','L','Open','Longest hold (days)','Largest drawdown'],rp_foot:'Historical statistics, not investment advice.',
+ rp_per:'By product',rp_cols:['Product','TP','CL','Open','Longest hold (days)','Largest drawdown'],rp_foot:'Historical statistics, not investment advice.',
  addHelp:'Enter a TradingView code. Claude reads these during the daily update and, after checking with you, adds the history to the system.',tvCode:'TradingView code',cnName:'Name',noteOpt:'Note (optional)',close:'Close',send:'Send',
  noDb:'Requests can’t be saved here; just tell Claude in the chat.',noReq:'No requests yet.',readFail:'Could not read requests.',sent:'Sent: {c}',sendFail:'Could not send: {e}',noDb2:'Can’t save here; tell Claude in the chat: {c}',waiting:'waiting',
  noHit:'No such product. Use “Add product”.',notFound:'Not found: {s}',loading:'Loading…'}};
+
 /*HANT*/TX.hant={title:'期貨系統',asof:'資料到 {d}',search:'查品種：代號或中文名',params:'參數',makeRep:'生成報告',calc:'槓桿計算器',add:'加新品種',
- pl_pin:'插針：10 年最低價的 {r}%，TP 漲 {tp}%',pl_year:'年線：EMA10 的 {e}、10 年最低價的 {l}%，TP 漲 {tp}%',pl_risk:'插針：10 年最低價的 {v}%',pl_tp:'TP：漲 {v}%',pl_ema:'年線：EMA10 的 {v}',pl_emaOff:'年線：不看',pl_mar:'槓桿：資金的 {v} 倍',off:'不用',
- l_risk:'插針：10 年最低價的 ?%',l_tp:'TP：漲 ?% 賣出',l_ema:'年線 EMA10 的 ?%（0 = 不看年線）',l_mar:'槓桿：資金的幾倍（兩個系統共用）',
- pGroup:'插針系統',yGroup:'年線系統（每年第一天開盤提醒）',l_yema:'開盤價 ≤ 上一年年線 EMA10 的 ?%（0 = 不看）',l_ylow:'開盤價 ≤ 10 年最低價的 ?%',l_ytp:'TP：漲 ?% 賣出',pHelp:'改參數要先下載全部歷史資料（約 10 MB），第一次會慢一點。',apply:'套用',reset:'恢復預設',
+ pl_pin:'系統 1 插針：10 年最低價的 {r}%，TP 漲 {tp}%',pl_year:'系統 2 年線：上一年年線 EMA10 的價格 {e}，10 年最低價的 {l}%，TP 漲 {tp}%',pl_risk:'插針：10 年最低價的 {v}%',pl_tp:'TP：漲 {v}%',pl_ema:'年線：EMA10 的 {v}',pl_emaOff:'年線：不看',pl_mar:'槓桿：資金的 {v} 倍',off:'不用',
+ l_risk:'插針：10 年最低價的 ?%',l_tp:'TP：漲 ?% 賣出',l_ema:'上一年年線 EMA10 的價格 ?%（0 = 不看）',l_mar:'槓桿：資金的幾倍（兩個系統共用）',
+ pGroup:'系統 1：插針系統',yGroup:'系統 2：年線系統（每年第一天開盤提醒）',l_yema:'開盤價 ≤ 上一年年線 EMA10 的價格 ?%（0 = 不看）',l_ylow:'開盤價 ≤ 10 年最低價的 ?%',l_ytp:'TP：漲 ?% 賣出',pHelp:'改參數要先下載全部歷史資料（約 10 MB），第一次會慢一點。',apply:'套用',reset:'恢復預設',
  ex1:'<b>插針提醒是什麼？</b> 每個品種看過去 10 年（2520 個交易日）裡最低的價格，叫“10 年最低價”。某一天的最低價跌到 10 年最低價的 {r}% 以內（很接近 10 年低點），系統就提醒你：價格已經到了你設的低位。要不要買、什麼時候買，由你自己決定，繼續等也可以。下面的回測是假設第二天開盤買進、漲 {tp}% 賣出（TP）算出來的歷史結果。{ema}',
  exEma:'另外，那一年的開盤價要低於上一年年線 EMA10 的 {e}% 才算。',
  ex2:'<b>年線 EMA10</b>：用每年最後的收盤價算出的 10 年平均線（EMA），用來看價格是不是比長期平均便宜。<b>年線提醒</b>：每年第一天開盤，如果開盤價不高於上一年年線 EMA10 的 {e}%，也不高於 10 年最低價的 {l}%，系統就提醒（回測假設那天開盤買進，漲 {tp}% 賣出）。',
@@ -272,9 +273,9 @@ en:{title:'Futures system',asof:'Data to {d}',search:'Find: code or name',params
  h_ytr:'年線交易（回測）',s_ytr:'假設每年第一天開盤買進（開盤價 ≤ 上一年年線 EMA10 的 {e}%，而且 ≤ 10 年最低價的 {l}%；漲 {tp}% 賣出）。',
  src:'價格來源：{s} 日線（{ex}）。歷史統計，不構成投資建議。',
  h_rep:'系統報告',copy:'複製文字',copied:'已複製',copyFail:'複製不了',calcing:'計算中…',dl:'下載歷史資料 {a}/{b}（{m} MB）',recalc:'按新參數重算中…',loadFail:'資料載入失敗，請重新整理。',
- rp_s1:'系統 1：插針系統',rp_s2:'系統 2：年線系統',noLook:'不看',rp_par:'參數：10 年最低價的 {r}% · TP 漲 {tp}% · 上一年年線 EMA10 的價格 {e} · 槓桿：資金的 {m} 倍',rp_par2:'參數：開盤價 ≤ 上一年年線 EMA10 的價格 {e} · ≤ 10 年最低價的 {l}% · TP 漲 {tp}% · 槓桿：資金的 {m} 倍',rp_tot:'總計：{n} 筆，W {w} · L {l}',
+ rp_s1:'系統 1：插針系統',rp_s2:'系統 2：年線系統',noLook:'不看',rp_par:'參數：10 年最低價的 {r}% · TP 漲 {tp}% · 槓桿：資金的 {m} 倍',rp_par2:'參數：開盤價 ≤ 上一年年線 EMA10 的價格 {e} · ≤ 10 年最低價的 {l}% · TP 漲 {tp}% · 槓桿：資金的 {m} 倍',rp_tot:'總計：{n} 筆，TP {w} · CL {l}',
  rp:['總交易次數','TP 次數','CL 次數','未結束（持倉中）','TP 率（TP ÷ 總筆數）','CL 率（CL ÷ 總筆數）','一年內 TP 次數','一年內 TP 率','超過一年才 TP（筆）','最長持倉（交易日）','最大浮虧（持倉期間最低價 ÷ 進場價 − 1）','沒有交易年數（{a}–{b}，共 {n} 年）','沒有交易的品種'],
- rp_per:'各品種',rp_cols:['品種','W','L','持倉中','最長持倉(日)','最大浮虧'],rp_foot:'歷史統計，不構成投資建議。',
+ rp_per:'各品種',rp_cols:['品種','TP','CL','持倉中','最長持倉(日)','最大浮虧'],rp_foot:'歷史統計，不構成投資建議。',
  addHelp:'寫下 TradingView 代碼，Claude 每天更新時會讀到這裡，問過你之後把歷史資料下載進來、算好再出現在系統裡。',tvCode:'TradingView 代碼',cnName:'中文名',noteOpt:'備註（可不填）',close:'關閉',send:'送出',
  noDb:'這裡暫時不能存請求，直接在對話裡告訴 Claude 就好。',noReq:'還沒有請求。',readFail:'讀不到請求列表。',sent:'已送出：{c}',sendFail:'送不出去：{e}',noDb2:'這裡存不了，請在對話裡告訴 Claude：{c}',waiting:'等待處理',
  noHit:'沒有這個品種。可以按“加新品種”。',notFound:'找不到 {s}',loading:'載入中…'};/*/HANT*/
@@ -400,7 +401,7 @@ function renderDash(){
     return `<a href="#p-${esc(p.s)}"><span><b>${esc(nm(p))}</b> <span class="mute">${esc(p.s)}</span></span>${cell(g,open.has(p.s))}${cell(y,false)}</a>`}).join('')}</div>`).join('');
 }
 // ---------- 参数 ----------
-function showP(){$('pline').innerHTML=[t('pl_mar',{v:PR.mar}),t('pl_pin',{r:PR.risk,tp:PR.tp}),t('pl_year',{e:PR.yema>0?PR.yema+'%':t('off'),l:PR.ylow,tp:PR.ytp})].map(s=>`<span>${esc(s)}</span>`).join('')+'<span id="prog"></span>';
+function showP(){$('pline').innerHTML=[t('pl_mar',{v:PR.mar}),t('pl_pin',{r:PR.risk,tp:PR.tp,e:PR.ema>0?PR.ema+'%':t('noLook')}),t('pl_year',{e:PR.yema>0?PR.yema+'%':t('noLook'),l:PR.ylow,tp:PR.ytp})].map(s=>`<span>${esc(s)}</span>`).join('')+'<span id="prog"></span>';
   for(const k of ['mar','risk','tp','yema','ylow','ytp'])$('i_'+k).value=PR[k]}
 $('pBtn').onclick=()=>$('ppanel').classList.toggle('open');
 async function loadAll(){let done=0,bytes=0;
@@ -530,7 +531,7 @@ async function openRep(){
     const html=`<h2 style="font-size:22px;margin:24px 0 6px">${esc(title)}</h2><p style="margin:0 0 12px">${esc(par)}</p><h3 style="font-size:18px;margin:12px 0 8px">${t('rp_tot',{n:N,w:tp.length,l:cl.length})}</h3>
     <div class="scroll"><table>${rows.map(r=>`<tr><td style="white-space:normal">${esc(r[0])}</td><td class="num">${esc(r[1])}</td></tr>`).join('')}</table></div>
     <h3 style="font-size:18px;margin:20px 0 8px">${t('rp_per')}</h3><div class="scroll"><table><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${per}</tbody></table></div>`;
-    const txt=`${title}\n${par}\n`+rows.map(r=>r[0]+': '+r[1]).join('\n')+`\n\n${t('rp_per')} (W / L / ${cols[3]} / ${cols[4]})\n`+D.products.map(p=>{const x=T[p.s];return `${nm(p)} ${p.s}: ${x.filter(z=>z.st==='TP').length} / ${x.filter(z=>z.st==='CL').length} / ${x.filter(z=>z.st==='OPEN').length} / ${x.length?Math.max(...x.map(z=>z.hold||0)):0}`}).join('\n');
+    const txt=`${title}\n${par}\n`+rows.map(r=>r[0]+': '+r[1]).join('\n')+`\n\n${t('rp_per')} (TP / CL / ${cols[3]} / ${cols[4]})\n`+D.products.map(p=>{const x=T[p.s];return `${nm(p)} ${p.s}: ${x.filter(z=>z.st==='TP').length} / ${x.filter(z=>z.st==='CL').length} / ${x.filter(z=>z.st==='OPEN').length} / ${x.length?Math.max(...x.map(z=>z.hold||0)):0}`}).join('\n');
     return {html,txt}};
   const s1=sec(t('rp_s1'),t('rp_par',{r:PR.risk,tp:PR.tp,e:pct(PR.ema),m:PR.mar}),trs);
   const s2=sec(t('rp_s2'),t('rp_par2',{e:pct(PR.yema),l:PR.ylow,tp:PR.ytp,m:PR.mar}),ytrs);
