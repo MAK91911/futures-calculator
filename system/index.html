@@ -202,7 +202,7 @@ const TX={zh:{title:'期货系统',asof:'数据到 {d}',search:'查品种：代�
  h_ytr:'年线交易（回测）',s_ytr:'假设每年第一天开盘买进（开盘价 ≤ 上一年年线 EMA10 的 {e}%，而且 ≤ 10 年最低价的 {l}%；涨 {tp}% 卖出）。',
  src:'价格来源：{s} 日线（{ex}）。历史统计，不构成投资建议。',
  h_rep:'系统报告',copy:'复制文字',copied:'已复制',copyFail:'复制不了',calcing:'计算中…',dl:'下载历史数据 {a}/{b}（{m} MB）',recalc:'按新参数重算中…',loadFail:'数据载入失败，请刷新。',
- rp_par:'插针：10 年最低价的 {r}% · TP 涨 {tp}% · 年线 EMA10：{e} · 杠杆：资金的 {m} 倍',rp_tot:'总计：{n} 笔，W {w} · L {l}',
+ rp_s1:'系统 1：插针系统',rp_s2:'系统 2：年线系统',noLook:'不看',rp_par:'参数：10 年最低价的 {r}% · TP 涨 {tp}% · 上一年年线 EMA10 的价格 {e} · 杠杆：资金的 {m} 倍',rp_par2:'参数：开盘价 ≤ 上一年年线 EMA10 的价格 {e} · ≤ 10 年最低价的 {l}% · TP 涨 {tp}% · 杠杆：资金的 {m} 倍',rp_tot:'总计：{n} 笔，W {w} · L {l}',
  rp:['总交易次数','TP 次数','CL 次数','未结束（持仓中）','TP 率（TP ÷ 总笔数）','CL 率（CL ÷ 总笔数）','一年内 TP 次数','一年内 TP 率','超过一年才 TP（笔）','最长持仓（交易日）','最大浮亏（持仓期间最低价 ÷ 进场价 − 1）','没有交易年数（{a}–{b}，共 {n} 年）','没有交易的品种'],
  rp_per:'各品种',rp_cols:['品种','W','L','持仓中','最长持仓(日)','最大浮亏'],rp_foot:'历史统计，不构成投资建议。',
  addHelp:'写下 TradingView 代码，Claude 每天更新时会读到这里，问过你之后把历史数据下载进来、算好再出现在系统里。',tvCode:'TradingView 代码',cnName:'中文名',noteOpt:'备注（可不填）',close:'关闭',send:'送出',
@@ -237,7 +237,7 @@ en:{title:'Futures system',asof:'Data to {d}',search:'Find: code or name',params
  h_ytr:'Yearly trades (backtest)',s_ytr:'Assumes a buy at each year’s first open (open ≤ {e}% of last year’s yearly EMA10 and ≤ {l}% of the 10-year low; sell at +{tp}%).',
  src:'Prices: {s} daily ({ex}). Historical statistics, not investment advice.',
  h_rep:'System report',copy:'Copy text',copied:'Copied',copyFail:'Copy failed',calcing:'Calculating…',dl:'Downloading history {a}/{b} ({m} MB)',recalc:'Recalculating…',loadFail:'Could not load data. Please refresh.',
- rp_par:'Low alert: {r}% of 10-year low · TP +{tp}% · Yearly EMA10: {e} · Leverage {m}× capital',rp_tot:'Total: {n} trades, W {w} · L {l}',
+ rp_s1:'System 1: Low alert',rp_s2:'System 2: Yearly alert',noLook:'ignored',rp_par:'Settings: {r}% of 10-year low · TP +{tp}% · last year’s yearly EMA10 price {e} · Leverage {m}× capital',rp_par2:'Settings: open ≤ last year’s yearly EMA10 price {e} · ≤ {l}% of 10-year low · TP +{tp}% · Leverage {m}× capital',rp_tot:'Total: {n} trades, W {w} · L {l}',
  rp:['Total trades','TP','CL','Still open','TP rate','CL rate','TP within one year','TP within one year (rate)','TP after more than a year','Longest hold (trading days)','Largest drawdown (lowest ÷ entry − 1)','Years without trades ({a}–{b}, {n} years)','Products without trades'],
  rp_per:'By product',rp_cols:['Product','W','L','Open','Longest hold (days)','Largest drawdown'],rp_foot:'Historical statistics, not investment advice.',
  addHelp:'Enter a TradingView code. Claude reads these during the daily update and, after checking with you, adds the history to the system.',tvCode:'TradingView code',cnName:'Name',noteOpt:'Note (optional)',close:'Close',send:'Send',
@@ -272,7 +272,7 @@ en:{title:'Futures system',asof:'Data to {d}',search:'Find: code or name',params
  h_ytr:'年線交易（回測）',s_ytr:'假設每年第一天開盤買進（開盤價 ≤ 上一年年線 EMA10 的 {e}%，而且 ≤ 10 年最低價的 {l}%；漲 {tp}% 賣出）。',
  src:'價格來源：{s} 日線（{ex}）。歷史統計，不構成投資建議。',
  h_rep:'系統報告',copy:'複製文字',copied:'已複製',copyFail:'複製不了',calcing:'計算中…',dl:'下載歷史資料 {a}/{b}（{m} MB）',recalc:'按新參數重算中…',loadFail:'資料載入失敗，請重新整理。',
- rp_par:'插針：10 年最低價的 {r}% · TP 漲 {tp}% · 年線 EMA10：{e} · 槓桿：資金的 {m} 倍',rp_tot:'總計：{n} 筆，W {w} · L {l}',
+ rp_s1:'系統 1：插針系統',rp_s2:'系統 2：年線系統',noLook:'不看',rp_par:'參數：10 年最低價的 {r}% · TP 漲 {tp}% · 上一年年線 EMA10 的價格 {e} · 槓桿：資金的 {m} 倍',rp_par2:'參數：開盤價 ≤ 上一年年線 EMA10 的價格 {e} · ≤ 10 年最低價的 {l}% · TP 漲 {tp}% · 槓桿：資金的 {m} 倍',rp_tot:'總計：{n} 筆，W {w} · L {l}',
  rp:['總交易次數','TP 次數','CL 次數','未結束（持倉中）','TP 率（TP ÷ 總筆數）','CL 率（CL ÷ 總筆數）','一年內 TP 次數','一年內 TP 率','超過一年才 TP（筆）','最長持倉（交易日）','最大浮虧（持倉期間最低價 ÷ 進場價 − 1）','沒有交易年數（{a}–{b}，共 {n} 年）','沒有交易的品種'],
  rp_per:'各品種',rp_cols:['品種','W','L','持倉中','最長持倉(日)','最大浮虧'],rp_foot:'歷史統計，不構成投資建議。',
  addHelp:'寫下 TradingView 代碼，Claude 每天更新時會讀到這裡，問過你之後把歷史資料下載進來、算好再出現在系統裡。',tvCode:'TradingView 代碼',cnName:'中文名',noteOpt:'備註（可不填）',close:'關閉',send:'送出',
@@ -513,25 +513,30 @@ async function openProd(sym){
 let repText='';
 async function openRep(){
   show('rep');$('rBody').innerHTML=`<p class="mute">${t('calcing')}</p>`;
-  const trs=await allTrades();const all=[];for(const p of D.products)for(const x of trs[p.s])all.push({...x,p});
-  const N=all.length,tp=all.filter(x=>x.st==='TP'),cl=all.filter(x=>x.st==='CL'),op=all.filter(x=>x.st==='OPEN');
-  const in1=tp.filter(x=>days(x.d,x.xd)<=365).length;const y0=1975,y1=+D.asof.slice(0,4),yrs=y1-y0+1;
-  const ys=new Set(all.map(x=>+x.d.slice(0,4)));let noY=0;for(let y=y0;y<=y1;y++)if(!ys.has(y))noY++;
-  const noP=D.products.filter(p=>!trs[p.s].length).length;
-  const maxHold=Math.max(0,...all.map(x=>x.hold)),maxDD=Math.min(0,...all.map(x=>x.low/x.e-1));
-  const R=(a,b)=>N?(a/b*100).toFixed(1)+'%':'—',lb=t('rp');
-  const vals=[N,tp.length,cl.length,op.length,R(tp.length,N),R(cl.length,N),in1,R(in1,N),tp.length-in1,maxHold,pc(maxDD),noY+' ('+(noY/yrs*100).toFixed(0)+'%)',noP+' ('+(noP/D.products.length*100).toFixed(0)+'%)'];
-  const rows=lb.map((l,i)=>[l.replace('{a}',y0).replace('{b}',y1).replace('{n}',yrs),vals[i]]);
-  const par=t('rp_par',{r:PR.risk,tp:PR.tp,e:PR.ema>0?PR.ema+'%':t('off'),m:PR.mar});
-  const cols=t('rp_cols');
-  const per=D.cats.map(c=>`<tr><th colspan="6" style="text-align:left;background:var(--bg)">${esc(catName(c))}</th></tr>`+D.products.filter(p=>p.cat===c).map(p=>{const x=trs[p.s];
-    return `<tr><td><a href="#p-${esc(p.s)}" style="color:inherit">${esc(nm(p))}</a> <span class="mute">${esc(p.s)}</span></td><td class="num up">${x.filter(z=>z.st==='TP').length}</td><td class="num dn">${x.filter(z=>z.st==='CL').length}</td><td class="num">${x.filter(z=>z.st==='OPEN').length}</td><td class="num">${x.length?Math.max(...x.map(z=>z.hold)):0}</td><td class="num">${x.length?pc(Math.min(...x.map(z=>z.low/z.e-1))):'—'}</td></tr>`}).join('')).join('');
+  const trs=await allTrades();const ytrs={};for(const p of D.products)ytrs[p.s]=yDates(simYear(p,PR),p,bins[p.s]);
+  const cols=t('rp_cols'),y0=1975,y1=+D.asof.slice(0,4),yrs=y1-y0+1;
+  const pct=v=>v>0?v+'%':t('noLook');
+  const sec=(title,par,T)=>{const all=[];for(const p of D.products)for(const x of T[p.s])if(x.d)all.push({...x,p});
+    const N=all.length,tp=all.filter(x=>x.st==='TP'),cl=all.filter(x=>x.st==='CL'),op=all.filter(x=>x.st==='OPEN');
+    const in1=tp.filter(x=>x.xd&&days(x.d,x.xd)<=365).length;
+    const ys=new Set(all.map(x=>+x.d.slice(0,4)));let noY=0;for(let y=y0;y<=y1;y++)if(!ys.has(y))noY++;
+    const noP=D.products.filter(p=>!T[p.s].length).length;
+    const maxHold=Math.max(0,...all.map(x=>x.hold||0)),maxDD=Math.min(0,...all.map(x=>x.low/x.e-1));
+    const R=(a,b)=>N?(a/b*100).toFixed(1)+'%':'—';
+    const vals=[N,tp.length,cl.length,op.length,R(tp.length,N),R(cl.length,N),in1,R(in1,N),tp.length-in1,maxHold,pc(maxDD),noY+' ('+(noY/yrs*100).toFixed(0)+'%)',noP+' ('+(noP/D.products.length*100).toFixed(0)+'%)'];
+    const rows=t('rp').map((l,i)=>[l.replace('{a}',y0).replace('{b}',y1).replace('{n}',yrs),vals[i]]);
+    const per=D.cats.map(c=>`<tr><th colspan="6" style="text-align:left;background:var(--bg)">${esc(catName(c))}</th></tr>`+D.products.filter(p=>p.cat===c).map(p=>{const x=T[p.s];
+      return `<tr><td><a href="#p-${esc(p.s)}" style="color:inherit">${esc(nm(p))}</a> <span class="mute">${esc(p.s)}</span></td><td class="num up">${x.filter(z=>z.st==='TP').length}</td><td class="num dn">${x.filter(z=>z.st==='CL').length}</td><td class="num">${x.filter(z=>z.st==='OPEN').length}</td><td class="num">${x.length?Math.max(...x.map(z=>z.hold||0)):0}</td><td class="num">${x.length?pc(Math.min(...x.map(z=>z.low/z.e-1))):'—'}</td></tr>`}).join('')).join('');
+    const html=`<h2 style="font-size:22px;margin:24px 0 6px">${esc(title)}</h2><p style="margin:0 0 12px">${esc(par)}</p><h3 style="font-size:18px;margin:12px 0 8px">${t('rp_tot',{n:N,w:tp.length,l:cl.length})}</h3>
+    <div class="scroll"><table>${rows.map(r=>`<tr><td style="white-space:normal">${esc(r[0])}</td><td class="num">${esc(r[1])}</td></tr>`).join('')}</table></div>
+    <h3 style="font-size:18px;margin:20px 0 8px">${t('rp_per')}</h3><div class="scroll"><table><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${per}</tbody></table></div>`;
+    const txt=`${title}\n${par}\n`+rows.map(r=>r[0]+': '+r[1]).join('\n')+`\n\n${t('rp_per')} (W / L / ${cols[3]} / ${cols[4]})\n`+D.products.map(p=>{const x=T[p.s];return `${nm(p)} ${p.s}: ${x.filter(z=>z.st==='TP').length} / ${x.filter(z=>z.st==='CL').length} / ${x.filter(z=>z.st==='OPEN').length} / ${x.length?Math.max(...x.map(z=>z.hold||0)):0}`}).join('\n');
+    return {html,txt}};
+  const s1=sec(t('rp_s1'),t('rp_par',{r:PR.risk,tp:PR.tp,e:pct(PR.ema),m:PR.mar}),trs);
+  const s2=sec(t('rp_s2'),t('rp_par2',{e:pct(PR.yema),l:PR.ylow,tp:PR.ytp,m:PR.mar}),ytrs);
   $('rDate').textContent=t('asof',{d:D.asof});
-  $('rBody').innerHTML=`<p style="margin:0 0 12px">${esc(par)}</p><h3 style="font-size:18px;margin:12px 0 8px">${t('rp_tot',{n:N,w:tp.length,l:cl.length})}</h3>
-  <div class="scroll"><table>${rows.map(r=>`<tr><td style="white-space:normal">${esc(r[0])}</td><td class="num">${esc(r[1])}</td></tr>`).join('')}</table></div>
-  <h3 style="font-size:18px;margin:20px 0 8px">${t('rp_per')}</h3><div class="scroll"><table><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${per}</tbody></table></div>
-  <p class="mute" style="font-size:13px;padding:14px 0 30px">${t('rp_foot')}</p>`;
-  repText=`${t('h_rep')} (${D.asof})\n${par}\n`+rows.map(r=>r[0]+': '+r[1]).join('\n')+`\n\n${t('rp_per')} (W / L / ${cols[3]} / ${cols[4]})\n`+D.products.map(p=>{const x=trs[p.s];return `${nm(p)} ${p.s}: ${x.filter(z=>z.st==='TP').length} / ${x.filter(z=>z.st==='CL').length} / ${x.filter(z=>z.st==='OPEN').length} / ${x.length?Math.max(...x.map(z=>z.hold)):0}`}).join('\n');
+  $('rBody').innerHTML=s1.html+s2.html+`<p class="mute" style="font-size:13px;padding:14px 0 30px">${t('rp_foot')}</p>`;
+  repText=`${t('h_rep')} (${D.asof})\n\n${s1.txt}\n\n${s2.txt}`;
 }
 $('copyRep').onclick=async()=>{try{await navigator.clipboard.writeText(repText);$('copyRep').textContent=t('copied')}catch(e){$('copyRep').textContent=t('copyFail')}setTimeout(()=>$('copyRep').textContent=t('copy'),1500)};
 $('rBtn').onclick=()=>{if(location.hash==='#report')route();else location.hash='report'};
