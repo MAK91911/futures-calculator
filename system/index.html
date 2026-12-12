@@ -160,6 +160,37 @@ dialog::backdrop{background:#0008}
 dialog label{display:block;font-size:14px;margin:10px 0 4px}
 dialog input{width:100%;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px;font-size:16px}
 #reqList{font-size:14px;margin:12px 0 0;padding-left:18px}
+
+/* 手机：字体小一点、顶部按钮紧凑、避免走位 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:600px){
+ body{font-size:14px;line-height:1.5}
+ header{padding:8px 0}
+ header .wrap{gap:6px}
+ header h1{font-size:18px;flex:1 1 100%}
+ header h1 small{font-size:12px}
+ #q{flex:1 1 140px;width:auto;height:36px;font-size:14px}
+ header .btn,header select.btn,header button{height:36px;font-size:13px;padding:0 9px}
+ .wrap{padding:0 12px}
+ h2{font-size:17px}
+ section .sub{font-size:13px}
+ #explain{font-size:13px;padding:10px 12px}
+ .ph{padding:12px 0 6px}
+ .ph h2{font-size:22px}
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .f{padding:8px 10px}
+ .f .v{font-size:17px}
+ .k{font-size:12px}
+ .g{flex:0 0 160px;padding:10px 12px}
+ .g .big,.big{font-size:19px}
+ .cats{grid-template-columns:minmax(0,1fr);gap:10px}
+ .cat{padding:10px 12px}
+ .cat h3{font-size:14px}
+ .cat a{font-size:13px}
+ .cat a,.cat .ch{grid-template-columns:minmax(0,1fr) 44px 44px}
+ .cat.b3 a,.cat.b3 .ch{grid-template-columns:minmax(0,1fr) 44px 44px 36px}
+ .cat .ch{font-size:11px}
+}
 </style>
 <dialog id="dlg">
   <h3 style="font-size:20px" data-t="add"></h3>

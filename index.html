@@ -59,6 +59,10 @@ pre,.scroll{overflow-x:auto}
 @media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}}
+
+/* 手机：字体小一点 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:600px){body{font-size:14px}h1{font-size:24px!important}.band{padding:16px 12px}.lev{padding:12px 14px}.lev .v{font-size:30px}.lev .d{font-size:13px}}
 </style></head><body>
 <header class="band top"><div class="wrap">
 <h1 data-i="title" style="margin-top:0">期货杠杆计算器</h1>
@@ -320,7 +324,7 @@ $("price").addEventListener("input",()=>{setTp();keep();const p=prod();if(p&&p[5
 fillMg();note();
 const CBASE="";
 /* 合约清单和券商保证金从 contracts.json 读：以后加减合约、更新保证金，只改 contracts.json */
-fetch(CBASE+"contracts.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.P)||!j.P.length)return;P=j.P;if(j.SRC)SRC=j.SRC;if(j.IB)IBM=j.IB;if(j.PH)PHM=j.PH;if(j.IBD)IBD=j.IBD;if(j.PHD)PHD=j.PHD;if(j.EXD)EXD=j.EXD;if(j.SPOT)SPOT=j.SPOT;if(j.names)for(const l in j.names){if(I18N[l])Object.assign(I18N[l],j.names[l])}groups=[...new Set(P.map(p=>p[0]))];const v=$("sym").value;buildSym();if(v&&P.some(p=>p[1]===v)){$("sym").value=v;fillPrice();note();calc()}else{$("sym").value=P.some(p=>p[1]===v)?v:"FCPO";$("sym").dispatchEvent(new Event("change"))}}).catch(()=>{});
+fetch(CBASE+"contracts.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.P)||!j.P.length)return;P=j.P;if(j.SRC)SRC=j.SRC;if(j.IB)IBM=j.IB;if(j.PH)PHM=j.PH;if(j.IBD)IBD=j.IBD;if(j.PHD)PHD=j.PHD;if(j.EXD)EXD=j.EXD;if(j.SPOT)SPOT=j.SPOT;if(j.names)for(const l in j.names){if(I18N[l])Object.assign(I18N[l],j.names[l])}groups=[...new Set(P.map(p=>p[0]))];const v=$("sym").value;buildSym();if(v&&P.some(p=>p[1]===v)){$("sym").value=v;fillPrice();fillMg();note();calc()}else{$("sym").value=P.some(p=>p[1]===v)?v:"FCPO";$("sym").dispatchEvent(new Event("change"))}}).catch(()=>{});
 fetch("https://mak-futures.goatcounter.com/counter/TOTAL.json").then(r=>r.ok?r.json():null).then(j=>{const e=$("gcCount");if(e&&j&&j.count)e.textContent=" · "+t("gc_count",{n:j.count})}).catch(()=>{});
 fetch("prices.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;PX=j;fillPrice();{const p=prod();if(p&&p[5]>0&&p[5]<1&&!s.mg[p[1]])fillMg()}note();showUpd();calc()}).catch(()=>{});
 function plan(c,L,force){
