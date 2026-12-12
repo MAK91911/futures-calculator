@@ -107,7 +107,7 @@ section .sub{font-size:14px;color:var(--mute);margin:0 0 12px}
   <section><h2 data-t="h_near"></h2><p class="sub" id="nearSub"></p><div class="row" id="near"></div></section>
   <section><h2 data-t="h_below"></h2><p class="sub" id="belowSub"></p><div class="row" id="below"></div></section>
   <section><h2 data-t="h_all"></h2><p class="sub" id="catSub"></p><div class="cats" id="cats"></div></section>
-  <p class="mute" style="font-size:13px;padding:18px 0 30px" data-t="foot"></p>
+  <p class="mute" style="font-size:13px;padding:18px 0 8px" data-t="foot"></p>
 </main>
 
 <style>
@@ -151,6 +151,7 @@ th:first-child,td:first-child{text-align:left}
   <div class="ph"><h2 data-t="h_rep"></h2><span class="mute" id="rDate"></span><button class="btn" id="copyRep" data-t="copy"></button></div>
   <div id="rBody"></div>
 </main>
+<footer class="wrap mute" id="sysFoot" style="font-size:13px;padding:0 0 28px"></footer>
 
 <style>
 dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:min(440px,94vw);padding:20px}
@@ -176,7 +177,7 @@ dialog input{width:100%;height:44px;border:1px solid var(--line);border-radius:8
 <script>
 {
 // ---------- 文字（中文 / English） ----------
-const TX={zh:{title:'期货系统',asof:'数据到 {d}',search:'查品种：代号或中文名',params:'参数',makeRep:'生成报告',calc:'杠杆计算器',add:'加新品种',
+const TX={zh:{title:'期货系统',asof:'数据到 {d}',lastUpd:'最后更新 {m} · 数据到 {d}',search:'查品种：代号或中文名',params:'参数',makeRep:'生成报告',calc:'杠杆计算器',add:'加新品种',
  pl_pin:'系统 1 插针：10 年最低价的 {r}%，TP 涨 {tp}%',pl_year:'系统 2 年线：上一年年线 EMA10 的价格 {e}，10 年最低价的 {l}%，TP 涨 {tp}%',pl_risk:'插针：10 年最低价的 {v}%',pl_tp:'TP：涨 {v}%',pl_ema:'年线：EMA10 的 {v}',pl_emaOff:'年线：不看',pl_mar:'杠杆：资金的 {v} 倍',off:'不用',
  l_risk:'插针：10 年最低价的 ?%',l_tp:'TP：涨 ?% 卖出',l_ema:'上一年年线 EMA10 的价格 ?%（0 = 不看）',l_mar:'杠杆：资金的几倍（两个系统共用）',
  pGroup:'系统 1：插针系统',yGroup:'系统 2：年线系统（每年第一天开盘提醒）',l_yema:'开盘价 ≤ 上一年年线 EMA10 的价格 ?%（0 = 不看）',l_ylow:'开盘价 ≤ 10 年最低价的 ?%',l_ytp:'TP：涨 ?% 卖出',pHelp:'改参数要先下载全部历史数据（约 10 MB），第一次会慢一点。',apply:'套用',reset:'恢复默认',
@@ -211,7 +212,7 @@ const TX={zh:{title:'期货系统',asof:'数据到 {d}',search:'查品种：代�
  addHelp:'写下 TradingView 代码，Claude 每天更新时会读到这里，问过你之后把历史数据下载进来、算好再出现在系统里。',tvCode:'TradingView 代码',cnName:'中文名',noteOpt:'备注（可不填）',close:'关闭',send:'送出',
  noDb:'这里暂时不能存请求，直接在对话里告诉 Claude 就好。',noReq:'还没有请求。',readFail:'读不到请求列表。',sent:'已送出：{c}',sendFail:'送不出去：{e}',noDb2:'这里存不了，请在对话里告诉 Claude：{c}',waiting:'等待处理',
  noHit:'没有这个品种。可以按“加新品种”。',notFound:'找不到 {s}',loading:'载入中…'},
-en:{title:'Futures system',asof:'Data to {d}',search:'Find: code or name',params:'Settings',makeRep:'Report',calc:'Leverage calculator',add:'Add product',
+en:{title:'Futures system',asof:'Data to {d}',lastUpd:'Last updated {m} · Data to {d}',search:'Find: code or name',params:'Settings',makeRep:'Report',calc:'Leverage calculator',add:'Add product',
  pl_pin:'System 1 Low alert: {r}% of 10-year low, TP +{tp}%',pl_year:'System 2 Yearly: last year’s yearly EMA10 price {e}, {l}% of 10-year low, TP +{tp}%',pl_risk:'Low alert: {v}% of 10-year low',pl_tp:'TP: +{v}%',pl_ema:'Yearly: {v} of EMA10',pl_emaOff:'Yearly: off',pl_mar:'Leverage: {v}× capital',off:'off',
  l_risk:'Low alert: ?% of the 10-year low',l_tp:'TP: sell at +?%',l_ema:'?% of last year’s yearly EMA10 price (0 = ignore)',l_mar:'Leverage: times your capital (both systems)',
  pGroup:'System 1: Low alert',yGroup:'System 2: Yearly alert (checked at each year’s first open)',l_yema:'Open ≤ ?% of last year’s yearly EMA10 price (0 = ignore)',l_ylow:'Open ≤ ?% of the 10-year low',l_ytp:'TP: sell at +?%',pHelp:'Changing settings downloads all price history first (about 10 MB), so the first time is slower.',apply:'Apply',reset:'Reset',
@@ -247,7 +248,7 @@ en:{title:'Futures system',asof:'Data to {d}',search:'Find: code or name',params
  noDb:'Requests can’t be saved here; just tell Claude in the chat.',noReq:'No requests yet.',readFail:'Could not read requests.',sent:'Sent: {c}',sendFail:'Could not send: {e}',noDb2:'Can’t save here; tell Claude in the chat: {c}',waiting:'waiting',
  noHit:'No such product. Use “Add product”.',notFound:'Not found: {s}',loading:'Loading…'}};
 
-/*HANT*/TX.hant={title:'期貨系統',asof:'資料到 {d}',search:'查品種：代號或中文名',params:'參數',makeRep:'生成報告',calc:'槓桿計算器',add:'加新品種',
+/*HANT*/TX.hant={title:'期貨系統',asof:'資料到 {d}',lastUpd:'最後更新 {m} · 資料到 {d}',search:'查品種：代號或中文名',params:'參數',makeRep:'生成報告',calc:'槓桿計算器',add:'加新品種',
  pl_pin:'系統 1 插針：10 年最低價的 {r}%，TP 漲 {tp}%',pl_year:'系統 2 年線：上一年年線 EMA10 的價格 {e}，10 年最低價的 {l}%，TP 漲 {tp}%',pl_risk:'插針：10 年最低價的 {v}%',pl_tp:'TP：漲 {v}%',pl_ema:'年線：EMA10 的 {v}',pl_emaOff:'年線：不看',pl_mar:'槓桿：資金的 {v} 倍',off:'不用',
  l_risk:'插針：10 年最低價的 ?%',l_tp:'TP：漲 ?% 賣出',l_ema:'上一年年線 EMA10 的價格 ?%（0 = 不看）',l_mar:'槓桿：資金的幾倍（兩個系統共用）',
  pGroup:'系統 1：插針系統',yGroup:'系統 2：年線系統（每年第一天開盤提醒）',l_yema:'開盤價 ≤ 上一年年線 EMA10 的價格 ?%（0 = 不看）',l_ylow:'開盤價 ≤ 10 年最低價的 ?%',l_ytp:'TP：漲 ?% 賣出',pHelp:'改參數要先下載全部歷史資料（約 10 MB），第一次會慢一點。',apply:'套用',reset:'恢復預設',
@@ -373,7 +374,7 @@ function build(trs){
   recent.sort((a,b)=>a.d<b.d?1:-1);near.sort((a,b)=>a.f-b.f);below.sort((a,b)=>a.gap-b.gap);
   return {recent:recent.slice(0,3),all:recent,opens,near:near.slice(0,3),below}}
 function renderDash(){
-  $('asof').textContent=t('asof',{d:D.asof});$('repDate').textContent=t('afterClose',{d:D.asof})+(isDef()?'':t('custom'));
+  $('asof').textContent=t('asof',{d:D.asof});$('repDate').textContent=t('afterClose',{d:D.asof})+(isDef()?'':t('custom'));$('sysFoot').textContent=t('lastUpd',{m:D.made||D.asof,d:D.asof});
   $('explain').innerHTML='<p>'+t('ex1',{r:PR.risk,tp:PR.tp,ema:PR.ema>0?t('exEma',{e:PR.ema}):''})+'</p><p>'+t('ex2',{e:PR.yema,l:PR.ylow,tp:PR.ytp})+'</p>';
   const today=V.all.filter(r=>r.d===D.asof),closed=V.all.filter(r=>r.xd===D.asof),cy=+D.asof.slice(0,4);
   const ys=D.products.filter(p=>p.yt2&&p.yt2.length);
