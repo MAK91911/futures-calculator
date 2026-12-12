@@ -152,7 +152,7 @@ th:first-child,td:first-child{text-align:left}
   <div id="rBody"></div>
 </main>
 <style>#sysFoot{border-top:1px solid var(--line);padding:16px 0 28px;font-size:13px;color:var(--mute)}#sysFoot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:baseline}#sysFoot a{color:var(--ink);white-space:nowrap}</style>
-<footer id="sysFoot"><div class="wrap"><span>© 2026 Mak · <span data-t="foot_rights">版权所有</span><span id="sysUpd"></span></span><span><span data-t="foot_contact">联系</span>: Mak · <a href="https://wa.me/60167710238">+60 16-771 0238</a> · <a href="mailto:mak91911@gmail.com">mak91911@gmail.com</a></span></div></footer>
+<footer id="sysFoot"><div class="wrap"><span>© 2026 Mak · <span data-t="foot_rights">版权所有</span><span id="sysUpd"></span><span id="gcCount"></span></span><span><span data-t="foot_contact">联系</span>: Mak · <a href="https://wa.me/60167710238">+60 16-771 0238</a> · <a href="mailto:mak91911@gmail.com">mak91911@gmail.com</a></span></div></footer>
 
 <style>
 dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:min(440px,94vw);padding:20px}
@@ -571,5 +571,6 @@ $('reqF').addEventListener('submit',async e=>{e.preventDefault();const code=$('r
     $('rMsg').textContent=t('sent',{c:code});$('reqF').reset();loadReq()}catch(err){$('rMsg').textContent=t('sendFail',{e:err.message||err})}});
 }
 </script>
+<script>fetch("https://mak-futures.goatcounter.com/counter/TOTAL.json").then(r=>r.ok?r.json():null).then(j=>{const e=document.getElementById("gcCount");if(!e||!j||!j.count)return;let l="zh";try{l=localStorage.getItem("futlang")||"zh"}catch(x){}e.textContent=" · "+(l==="en"?j.count+" visits to this site":l==="hant"?"本站累計瀏覽 "+j.count+" 次":"本站累计访问 "+j.count+" 次")}).catch(()=>{});</script>
 </body>
 </html>
