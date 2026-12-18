@@ -435,7 +435,8 @@ function renderDash(){
   $('catSub').textContent=t('catSub',{p:Math.round(ylim()*100)});
   const cell=(v,on)=>on?`<span class="num">${t('c_hold')}</span>`:v==null?'<span class="num mute">—</span>':v<=0?`<span class="num dn">${t('reach')}</span>`:`<span class="num ${v<.15?'dn':'mute'}">${(v*100).toFixed(0)}%</span>`;
   const bcell=b=>b==='high'?`<span class="num dn">${t('bl_high')}</span>`:b==='low'?`<span class="num up">${t('bl_low')}</span>`:b==='mid'?`<span class="num mute">${t('bl_mid')}</span>`:'<span class="num mute">—</span>';
-  $('cats').innerHTML=D.cats.map(c=>{const PS=D.products.filter(p=>p.cat===c),hb=PS.some(p=>p.bl);return `<div class="cat${hb?' b3':''}"><h3>${esc(catName(c))}</h3><div class="ch"><span></span><span>${t('c_pin')}</span><span>${t('c_year')}</span>${hb?`<span title="${t('bl_tip')}">${t('c_buf')}</span>`:''}</div>${PS.map(p=>{
+  {const h=document.querySelector('h2[data-t="h_all"]'),n=D.products.length;if(h)h.textContent=t('h_all')+(LANG==='en'?` (${n})`:LANG==='hant'?`（${n} 個）`:`（${n} 个）`)}
+  $('cats').innerHTML=D.cats.map(c=>{const PS=D.products.filter(p=>p.cat===c),hb=PS.some(p=>p.bl);return `<div class="cat${hb?' b3':''}"><h3>${esc(catName(c))} <small>(${PS.length})</small></h3><div class="ch"><span></span><span>${t('c_pin')}</span><span>${t('c_year')}</span>${hb?`<span title="${t('bl_tip')}">${t('c_buf')}</span>`:''}</div>${PS.map(p=>{
     const g=p.min10>0?fallPct(p.low,p.min10*PR.risk/100):null,y=p.yema?fallPct(p.c,p.yema*ylim()):null;
     return `<a href="#p-${esc(p.s)}"><span><b>${esc(nm(p))}</b> <span class="mute">${esc(p.s)}</span></span>${cell(g,open.has(p.s))}${cell(y,false)}${hb?bcell(p.bl):''}</a>`}).join('')}</div>`}).join('');
 }
