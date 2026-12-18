@@ -334,7 +334,7 @@ const iso=d=>new Date(d*864e5).toISOString().slice(0,10);
 const D75=Math.round(Date.UTC(1975,0,1)/864e5);
 const ylim=()=>(PR.yema>0?PR.yema:90)/100;
 // ---------- 引擎（跟工作簿公式一样，已逐个品种核对） ----------
-function ceil05(x){return Math.ceil(x/0.5-1e-9)*0.5}
+// 2026-12-19：TP 不再取整，就是进场价 × (1+TP%)
 function yEma(p){const em={};let e=null;p.yrs.forEach((y,k)=>{if(k===9)e=p.yrs.slice(0,10).reduce((s,z)=>s+z[2],0)/10;else if(k>9)e=(y[2]-e)*2/11+e;em[y[0]]=e});return em}
 function sim(p,a,P){
   const n=a.length/4,sc=p.sc,risk=P.risk/100,mar=P.mar,tp=P.tp/100,emap=P.ema/100,look=2520,off=p.off;
@@ -349,7 +349,7 @@ function sim(p,a,P){
       if(t+off<look||day<D75)continue;
       const J=L(dq[h])*risk,yr=new Date(day*864e5).getUTCFullYear();
       if(!(L(t-1)<=J&&ok[yr]))continue;
-      cur={i:t,d:iso(day),e:o,stop:o-o/mar,tp:ceil05(o+o*tp),low:lo};
+      cur={i:t,d:iso(day),e:o,stop:o-o/mar,tp:o+o*tp,low:lo};
     }else cur.low=Math.min(cur.low,lo);
     if(lo<=cur.stop){cur.st='CL';cur.xd=iso(day);cur.hold=t-cur.i}
     else if(hi>=cur.tp){cur.st='TP';cur.xd=iso(day);cur.hold=t-cur.i}
@@ -362,7 +362,7 @@ function simYear(p,P){const B=p.ybars||[],n=B.length,ema=[];for(let k=0;k<n;k++)
   const tr=[];let cur=null;
   for(let k=0;k<n;k++){const [y,o,h,l]=B[k];
     if(!cur){if(k<11||y<1975)continue;const J=Math.min(...B.slice(k-10,k).map(b=>b[3]))*P.ylow/100;
-      if(!((P.yema===0||o<=ema[k-1]*P.yema/100)&&o<=J))continue;cur={y,e:o,stop:o-o/P.mar,tp:ceil05(o+o*P.ytp/100),low:l}}
+      if(!((P.yema===0||o<=ema[k-1]*P.yema/100)&&o<=J))continue;cur={y,e:o,stop:o-o/P.mar,tp:o+o*P.ytp/100,low:l}}
     else cur.low=Math.min(cur.low,l);
     if(l<=cur.stop){cur.st='CL';cur.xy=y}else if(h>=cur.tp){cur.st='TP';cur.xy=y}
     if(cur.st){tr.push(cur);cur=null}}
