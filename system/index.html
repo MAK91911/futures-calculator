@@ -219,7 +219,7 @@ const TX={zh:{title:'期货系统',asof:'数据到 {d}',lastUpd:'最后更新 {m
  h_today:'今日报告',afterClose:'{d} 收盘后',custom:'（用你改过的参数算）',
  r_sig0:'今天没有新的插针提醒。',r_sig:'今天有 {n} 个新插针提醒：{list}',r_in:'{n}（{s}，回测假设开盘 {e} 买进）',r_closed:'今天结束的交易：{list}。',
  r_open:'插针模拟持仓：{list}',r_toTP:'{n}离 TP 还差 {v}%',r_yAlert:'年中跌到年线提醒价（年线只在每年第一天开盘检查，今年的回测不会算这笔）：{list}。',r_yAI:'{n}（今天最低 {l}，年线提醒价 {v}）',r_near:'离插针提醒最近：{list}。',r_nearI:'{n}（再跌 {v}%）',
- r_year:'今年的年线提醒：{list}。',r_year0:'今年没有年线提醒。',r_below:'低于年线 EMA10 的 {p}% 的品种有 {n} 个{far}。',r_far:'，最远的是 {list}',
+ r_year:'今年的年线提醒：{list}。',r_year0:'今年没有年线提醒。',r_below:'低于年线 EMA10 的 {p}% 的品种有 {n} 个{far}。',r_far:'，最远的是 {list}',r_up:'当天涨幅前 5：{list}。',r_dn:'当天跌幅前 5：{list}。',
  h_sig:'最近的插针提醒',h_sigP:'（10 年最低价的 {r}%、TP 涨 {tp}%、杠杆 {m} 倍{e}）',h_sigE:'、年线 EMA10 的 {e}%',s_sig:'最新的在最左边。',rank:'第 {i}',today:'今天',daysAgo:'{d} 天前',entry:'进场 {e}',holding:'持仓中',noSig:'这组参数没有提醒。',
  h_year:'今年的年线提醒',h_yearP:'（年线 EMA10 的 {e}%、10 年最低价的 {l}%、TP 涨 {tp}%、杠杆 {m} 倍）',s_year:'每年第一天开盘提醒（回测假设开盘买进）。包括去年进场、今年才结束的。',yEntry:'{y} 进场 {e}',yExit:'{st} {d}<br>持仓 {n} 天',floatL:'浮亏 {v}%',floatW:'浮盈 +{v}%',noYear:'今年没有年线提醒。',
  h_open:'插针模拟持仓',s_open:'回测假设提醒后买进的模拟仓位，不是你券商户口里的仓位。',toTP:'TP {tp}<br>浮动 {p}',
@@ -254,7 +254,7 @@ en:{title:'Futures system',asof:'Data to {d}',lastUpd:'Last updated {m} · Data 
  h_today:'Today',afterClose:'After the close on {d}',custom:' (with your settings)',
  r_sig0:'No new low alert today.',r_sig:'{n} new low alert(s) today: {list}',r_in:'{n} ({s}; backtest buys at the open, {e})',r_closed:'Trades closed today: {list}.',
  r_open:'Simulated low-alert positions: {list}',r_open0:'Simulated low-alert positions: none.',r_toTP:'{n} needs {v}% more to TP',r_yAlert:'Fell to the yearly alert price mid-year (the yearly alert is only checked at the year’s first open, so this year’s backtest does not count it): {list}.',r_yAI:'{n} (low {l}, yearly alert price {v})',r_near:'Closest to a low alert: {list}.',r_nearI:'{n} ({v}% more fall)',
- r_year:'Yearly alerts this year: {list}.',r_year0:'No yearly alert this year.',r_below:'{n} product(s) are below {p}% of the yearly EMA10{far}.',r_far:'; furthest: {list}',
+ r_year:'Yearly alerts this year: {list}.',r_year0:'No yearly alert this year.',r_below:'{n} product(s) are below {p}% of the yearly EMA10{far}.',r_far:'; furthest: {list}',r_up:'Top 5 risers today: {list}.',r_dn:'Top 5 fallers today: {list}.',
  h_sig:'Latest low alerts',h_sigP:' ({r}% of 10-year low, TP +{tp}%, leverage {m}×{e})',h_sigE:', {e}% of yearly EMA10',s_sig:'Newest on the left.',rank:'#{i}',today:'today',daysAgo:'{d} days ago',entry:'Entry {e}',holding:'open',noSig:'No alerts with these settings.',
  h_year:'Yearly alerts this year',h_yearP:' ({e}% of yearly EMA10, {l}% of 10-year low, TP +{tp}%, leverage {m}×)',s_year:'Checked at each year’s first open (the backtest assumes a buy there). Includes trades entered last year that closed this year.',yEntry:'in {y} at {e}',yExit:'{st} {d}<br>held {n} days',floatL:'down {v}%',floatW:'up +{v}%',noYear:'No yearly alert this year.',
  h_open:'Simulated low-alert positions',s_open:'Backtest positions assuming a buy after each alert, not your broker account.',toTP:'to TP {tp} · P/L {p}',
@@ -290,7 +290,7 @@ en:{title:'Futures system',asof:'Data to {d}',lastUpd:'Last updated {m} · Data 
  h_today:'今日報告',afterClose:'{d} 收盤後',custom:'（用你改過的參數算）',
  r_sig0:'今天沒有新的插針提醒。',r_sig:'今天有 {n} 個新插針提醒：{list}',r_in:'{n}（{s}，回測假設開盤 {e} 買進）',r_closed:'今天結束的交易：{list}。',
  r_open:'插針模擬持倉：{list}',r_toTP:'{n}離 TP 還差 {v}%',r_yAlert:'年中跌到年線提醒價（年線只在每年第一天開盤檢查，今年的回測不會算這筆）：{list}。',r_yAI:'{n}（今天最低 {l}，年線提醒價 {v}）',r_near:'離插針提醒最近：{list}。',r_nearI:'{n}（再跌 {v}%）',
- r_year:'今年的年線提醒：{list}。',r_year0:'今年沒有年線提醒。',r_below:'低於年線 EMA10 的 {p}% 的品種有 {n} 個{far}。',r_far:'，最遠的是 {list}',
+ r_year:'今年的年線提醒：{list}。',r_year0:'今年沒有年線提醒。',r_below:'低於年線 EMA10 的 {p}% 的品種有 {n} 個{far}。',r_far:'，最遠的是 {list}',r_up:'當天漲幅前 5：{list}。',r_dn:'當天跌幅前 5：{list}。',
  h_sig:'最近的插針提醒',h_sigP:'（10 年最低價的 {r}%、TP 漲 {tp}%、槓桿 {m} 倍{e}）',h_sigE:'、年線 EMA10 的 {e}%',s_sig:'最新的在最左邊。',rank:'第 {i}',today:'今天',daysAgo:'{d} 天前',entry:'進場 {e}',holding:'持倉中',noSig:'這組參數沒有提醒。',
  h_year:'今年的年線提醒',h_yearP:'（年線 EMA10 的 {e}%、10 年最低價的 {l}%、TP 漲 {tp}%、槓桿 {m} 倍）',s_year:'每年第一天開盤提醒（回測假設開盤買進）。包括去年進場、今年才結束的。',yEntry:'{y} 進場 {e}',yExit:'{st} {d}<br>持倉 {n} 天',floatL:'浮虧 {v}%',floatW:'浮盈 +{v}%',noYear:'今年沒有年線提醒。',
  h_open:'插針模擬持倉',s_open:'回測假設提醒後買進的模擬倉位，不是你券商戶口裡的倉位。',toTP:'TP {tp}<br>浮動 {p}',
@@ -416,6 +416,7 @@ function renderDash(){
   rep.push(ys.length?t('r_year',{list:ys.map(p=>nm(p)+' '+p.yt2.map(x=>x.st==='OPEN'?t('holding'):x.st).join('/')).join(SEP())}):t('r_year0'));
   rep.push(t('r_near',{list:V.near.map(x=>t('r_nearI',{n:nm(x.p),v:(x.f*100).toFixed(1)})).join(SEP())}));
   rep.push(t('r_below',{p:Math.round(ylim()*100),n:V.below.length,far:V.below.length?t('r_far',{list:V.below.slice(0,3).map(x=>`${nm(x.p)} (${(x.gap*100).toFixed(0)}%)`).join(SEP())}):''}));
+  if(D.movers&&D.movers.up&&D.movers.up.length){const mk=a=>a.map(x=>{const q=D.products.find(z=>z.s===x.s);if(!q)return '';return nm(q)+' '+(x.v>0?'+':'')+x.v.toFixed(1)+'%'+(x.w?(LANG==='en'?' ('+TL(x.w)+')':'（'+TL(x.w)+'）'):'')}).filter(Boolean).join(SEP());rep.push(t('r_up',{list:mk(D.movers.up)}));rep.push(t('r_dn',{list:mk(D.movers.down)}))}
   $('report').innerHTML=rep.map(s=>`<li>${esc(s)}</li>`).join('');
   $('sig').innerHTML=V.recent.length?V.recent.map((r,i)=>{const d=days(r.d,D.asof);return `<a class="g" href="#p-${esc(r.p.s)}"><span class="rank">${t('rank',{i:i+1})}</span><b>${esc(nm(r.p))}</b><span class="k">${esc(r.p.s)} · ${esc(r.d)}</span>
     ${gauge(1-Math.min(d,365)/365,'var(--acc)')}<div class="big num">${d===0?t('today'):t('daysAgo',{d})}</div><span class="k">${t('entry',{e:fmt(r.e)})}<br>${r.st==='OPEN'?t('holding'):esc(r.st)+(r.xd?' '+esc(r.xd):'')}</span></a>`}).join(''):`<p class="empty">${t('noSig')}</p>`;
