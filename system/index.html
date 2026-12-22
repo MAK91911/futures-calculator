@@ -25,6 +25,10 @@ button,input{font:inherit;color:inherit}
 .btn.pri{background:var(--acc);color:#fff;border:0}
 .btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.cat a{font-size:13px;align-items:center}.cat a>span:first-child{display:block;line-height:1.3}.cat a>span:first-child b{display:block;font-weight:600}.cat a>span:first-child .mute{display:block;font-size:10.5px;letter-spacing:.02em}.cat .ch{font-size:11px}
+@media(max-width:600px){.cat a{font-size:12px}.cat a>span:first-child .mute{font-size:10px}.cat .ch{font-size:10.5px}.cat a,.cat .ch{grid-template-columns:minmax(0,1fr) 62px 40px 40px}.cat.b3 a,.cat.b3 .ch{grid-template-columns:minmax(0,1fr) 62px 40px 40px 30px}}
+@media(min-width:601px){#cats.cats{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))!important;align-items:start}}
 </style>
 <script data-goatcounter="https://mak-futures.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="https://gc.zgo.at/count.js"></script>
 <script>(function(){function c(){var h=location.hash.replace('#','')||'仪表板';if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'/期货系统/'+h,title:'期货系统 '+h});else setTimeout(c,500)}addEventListener('load',c);addEventListener('hashchange',c)})();</script>
@@ -439,7 +443,7 @@ function renderDash(){
   {const h=document.querySelector('h2[data-t="h_all"]'),n=D.products.length;if(h)h.textContent=t('h_all')+(LANG==='en'?` (${n})`:LANG==='hant'?`（${n} 個）`:`（${n} 个）`)}
   $('cats').innerHTML=D.cats.map(c=>{const PS=D.products.filter(p=>p.cat===c),hb=PS.some(p=>p.bl);return `<div class="cat${hb?' b3':''}"><h3>${esc(catName(c))} <small>(${PS.length})</small></h3><div class="ch"><span></span><span>${t('c_close')}</span><span>${t('c_pin')}</span><span>${t('c_year')}</span>${hb?`<span title="${t('bl_tip')}">${t('c_buf')}</span>`:''}</div>${PS.map(p=>{
     const g=p.min10>0?fallPct(p.low,p.min10*PR.risk/100):null,y=p.yema?fallPct(p.c,p.yema*ylim()):null;
-    return `<a href="#p-${esc(p.s)}"><span><b>${esc(nm(p))}</b> <span class="mute">${esc(p.s)}</span></span><span class="num" title="${esc(p.d)}">${fmt(p.c)}</span>${cell(g,open.has(p.s))}${cell(y,false)}${hb?bcell(p.bl):''}</a>`}).join('')}</div>`}).join('');
+    return `<a href="#p-${esc(p.s)}"><span>${((n,m)=>`<b>${esc(m?m[1]:n)}</b> <span class="mute">${esc(p.s)}${m?' · '+esc(m[2]):''}</span>`)(nm(p),nm(p).match(/^(.+?)\s*[（(](.+)[）)]$/))}</span><span class="num" title="${esc(p.d)}">${fmt(p.c)}</span>${cell(g,open.has(p.s))}${cell(y,false)}${hb?bcell(p.bl):''}</a>`}).join('')}</div>`}).join('');
 }
 // ---------- 参数 ----------
 function showP(){$('pline').innerHTML=[t('pl_mar',{v:PR.mar}),t('pl_pin',{r:PR.risk,tp:PR.tp,e:PR.ema>0?PR.ema+'%':t('noLook')}),t('pl_year',{e:PR.yema>0?PR.yema+'%':t('noLook'),l:PR.ylow,tp:PR.ytp})].map(s=>`<span>${esc(s)}</span>`).join('')+'<span id="prog"></span>';
