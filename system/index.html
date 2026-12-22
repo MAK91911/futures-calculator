@@ -93,7 +93,7 @@ section .sub{font-size:14px;color:var(--mute);margin:0 0 12px}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .cat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .cat h3{font-size:15px;margin-bottom:6px}
-.cat a,.cat .ch{display:grid;grid-template-columns:minmax(0,1fr) 52px 52px;gap:6px}.cat.b3 a,.cat.b3 .ch{grid-template-columns:minmax(0,1fr) 52px 52px 40px}
+.cat a,.cat .ch{display:grid;grid-template-columns:minmax(0,1fr) 70px 52px 52px;gap:6px}.cat.b3 a,.cat.b3 .ch{grid-template-columns:minmax(0,1fr) 70px 52px 52px 40px}
 .cat a{padding:5px 0;color:inherit;text-decoration:none;border-top:1px solid var(--line);font-size:14px}
 .cat a>span:not(:first-child),.cat .ch span{text-align:right}.cat .ch{font-size:12px;color:var(--mute);padding-bottom:2px}
 .cat a:hover b{color:var(--acc)}
@@ -187,8 +187,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .cat{padding:10px 12px}
  .cat h3{font-size:14px}
  .cat a{font-size:13px}
- .cat a,.cat .ch{grid-template-columns:minmax(0,1fr) 44px 44px}
- .cat.b3 a,.cat.b3 .ch{grid-template-columns:minmax(0,1fr) 44px 44px 36px}
+ .cat a,.cat .ch{grid-template-columns:minmax(0,1fr) 68px 44px 44px}
+ .cat.b3 a,.cat.b3 .ch{grid-template-columns:minmax(0,1fr) 68px 44px 44px 36px}
  .cat .ch{font-size:11px}
 }
 </style>
@@ -225,7 +225,7 @@ const TX={zh:{title:'期货系统',asof:'数据到 {d}',lastUpd:'最后更新 {m
  h_open:'插针模拟持仓',s_open:'回测假设提醒后买进的模拟仓位，不是你券商户口里的仓位。',toTP:'TP {tp}<br>浮动 {p}',
  h_near:'离插针提醒最近',nearSub:'今天的最低价还要再跌多少，才会碰到插针提醒价（10 年最低价的 {r}%）。最近的在最左边。',reach:'已到',fall:'再跌 {v}%',lowSig:'今天最低 {l}<br>提醒价 {j}',
  h_below:'低于年线 EMA10',belowSub:'最新收盘 ≤ 上一年年线 EMA10 的 {p}%，低得越多越靠左。',closeEma:'收盘 {c}<br>年线 {e}',noBelow:'没有品种低于这个水平。',
- h_all:'全部品种',catSub:'插针 = 今天最低价还要再跌多少，才有插针提醒；年线 = 收盘价还要再跌多少，才低于年线 EMA10 的 {p}%。“已到”表示已经跌到。点品种看图表和每月统计。',c_pin:'插针',c_year:'年线',c_buf:'巴指',bl_high:'偏高',bl_mid:'正常',bl_low:'偏低',bl_tip:'巴菲特指标（股市总市值 ÷ GDP），按巴菲特 2001 年的标准：80% 以下偏低，200% 以上偏高，中间正常；—＝没查到近年数据。只作参考，不影响提醒。',c_hold:'持仓',
+ h_all:'全部品种',catSub:'插针 = 今天最低价还要再跌多少，才有插针提醒；年线 = 收盘价还要再跌多少，才低于年线 EMA10 的 {p}%。“已到”表示已经跌到。点品种看图表和每月统计。',c_close:'收盘',c_pin:'插针',c_year:'年线',c_buf:'巴指',bl_high:'偏高',bl_mid:'正常',bl_low:'偏低',bl_tip:'巴菲特指标（股市总市值 ÷ GDP），按巴菲特 2001 年的标准：80% 以下偏低，200% 以上偏高，中间正常；—＝没查到近年数据。只作参考，不影响提醒。',c_hold:'持仓',
  foot:'价格来源：TradingView 日线（伦敦金属：新浪财经），每个品种的交易所写在品种页。这个系统只提醒价格到了你设的低位，不叫买也不叫卖；回测是历史统计，不构成投资建议。',
  back:'← 回仪表板',since:'{c} · {ex} · 数据从 {d}',f_close:'收盘价（{d}）',f_ema:'年线 EMA10（到 {y} 年）',f_emaP:'年线 EMA10 的 {p}%',f_pin:'插针提醒价（10 年最低价的 {r}%）',f_tr:'插针交易（回测）',f_ytr:'年线交易（回测）',
  f_gap:'收盘离它 {v}',f_fall:'今天最低价要再跌 {v}%',f_hit:'已经跌到',trades:'{n} 笔',t_d:'日线（近 3 年）',t_m:'月线',t_y:'年线（每年一根）',emaLbl:'EMA 线（用逗号分开，例如 5,10,20,50）：',show:'显示',
@@ -260,7 +260,7 @@ en:{title:'Futures system',asof:'Data to {d}',lastUpd:'Last updated {m} · Data 
  h_open:'Simulated low-alert positions',s_open:'Backtest positions assuming a buy after each alert, not your broker account.',toTP:'to TP {tp} · P/L {p}',
  h_near:'Closest to a low alert',nearSub:'How much more today’s low must fall to reach the alert price ({r}% of the 10-year low). Closest on the left.',reach:'reached',fall:'{v}% more',lowSig:'Low {l}<br>Alert price {j}',
  h_below:'Below the yearly EMA10',belowSub:'Latest close ≤ {p}% of last year’s yearly EMA10; the further below, the further left.',closeEma:'Close {c}<br>Yearly {e}',noBelow:'No product is below this level.',
- h_all:'All products',catSub:'Low alert = how much more today’s low must fall to reach the alert price; Yearly = how much more the close must fall to go below {p}% of the yearly EMA10. “Reached” means it already has. Tap a product for its chart and monthly stats.',c_pin:'Low alert',c_year:'Yearly',c_buf:'Buffett',bl_high:'high',bl_mid:'normal',bl_low:'low',bl_tip:'Buffett indicator (market cap ÷ GDP) on Buffett\'s 2001 yardstick: low at 80% or below, high at 200% or above, normal in between; — = no recent data. For reference only; it does not affect the alerts.',c_hold:'open',
+ h_all:'All products',catSub:'Low alert = how much more today’s low must fall to reach the alert price; Yearly = how much more the close must fall to go below {p}% of the yearly EMA10. “Reached” means it already has. Tap a product for its chart and monthly stats.',c_close:'Close',c_pin:'Low alert',c_year:'Yearly',c_buf:'Buffett',bl_high:'high',bl_mid:'normal',bl_low:'low',bl_tip:'Buffett indicator (market cap ÷ GDP) on Buffett\'s 2001 yardstick: low at 80% or below, high at 200% or above, normal in between; — = no recent data. For reference only; it does not affect the alerts.',c_hold:'open',
  foot:'Prices: TradingView daily (London metals: Sina Finance); each product page shows its exchange. The system only alerts you when a price reaches the low zone you chose; it does not tell you to buy or sell. Backtests are historical statistics, not investment advice.',
  back:'← Dashboard',since:'{c} · {ex} · data from {d}',f_close:'Close ({d})',f_ema:'Yearly EMA10 (to {y})',f_emaP:'{p}% of yearly EMA10',f_pin:'Alert price ({r}% of 10-year low)',f_tr:'Low-alert trades (backtest)',f_ytr:'Yearly trades (backtest)',
  f_gap:'Close is {v} from it',f_fall:'Low must fall {v}% more',f_hit:'Already reached',trades:'{n} trades',t_d:'Daily (3 years)',t_m:'Monthly',t_y:'Yearly',emaLbl:'EMA lines (comma separated, e.g. 5,10,20,50):',show:'Show',
@@ -296,7 +296,7 @@ en:{title:'Futures system',asof:'Data to {d}',lastUpd:'Last updated {m} · Data 
  h_open:'插針模擬持倉',s_open:'回測假設提醒後買進的模擬倉位，不是你券商戶口裡的倉位。',toTP:'TP {tp}<br>浮動 {p}',
  h_near:'離插針提醒最近',nearSub:'今天的最低價還要再跌多少，才會碰到插針提醒價（10 年最低價的 {r}%）。最近的在最左邊。',reach:'已到',fall:'再跌 {v}%',lowSig:'今天最低 {l}<br>提醒價 {j}',
  h_below:'低於年線 EMA10',belowSub:'最新收盤 ≤ 上一年年線 EMA10 的 {p}%，低得越多越靠左。',closeEma:'收盤 {c}<br>年線 {e}',noBelow:'沒有品種低於這個水平。',
- h_all:'全部品種',catSub:'插針 = 今天最低價還要再跌多少，才有插針提醒；年線 = 收盤價還要再跌多少，才低於年線 EMA10 的 {p}%。“已到”表示已經跌到。點品種看圖表和每月統計。',c_pin:'插針',c_year:'年線',c_buf:'巴指',bl_high:'偏高',bl_mid:'正常',bl_low:'偏低',bl_tip:'巴菲特指標（股市總市值 ÷ GDP），按巴菲特 2001 年的標準：80% 以下偏低，200% 以上偏高，中間正常；—＝沒查到近年資料。只作參考，不影響提醒。',c_hold:'持倉',
+ h_all:'全部品種',catSub:'插針 = 今天最低價還要再跌多少，才有插針提醒；年線 = 收盤價還要再跌多少，才低於年線 EMA10 的 {p}%。“已到”表示已經跌到。點品種看圖表和每月統計。',c_close:'收盤',c_pin:'插針',c_year:'年線',c_buf:'巴指',bl_high:'偏高',bl_mid:'正常',bl_low:'偏低',bl_tip:'巴菲特指標（股市總市值 ÷ GDP），按巴菲特 2001 年的標準：80% 以下偏低，200% 以上偏高，中間正常；—＝沒查到近年資料。只作參考，不影響提醒。',c_hold:'持倉',
  foot:'價格來源：TradingView 日線（倫敦金屬：新浪財經），每個品種的交易所寫在品種頁。這個系統只提醒價格到了你設的低位，不叫買也不叫賣；回測是歷史統計，不構成投資建議。',
  back:'← 回儀表板',since:'{c} · {ex} · 資料從 {d}',f_close:'收盤價（{d}）',f_ema:'年線 EMA10（到 {y} 年）',f_emaP:'年線 EMA10 的 {p}%',f_pin:'插針提醒價（10 年最低價的 {r}%）',f_tr:'插針交易（回測）',f_ytr:'年線交易（回測）',
  f_gap:'收盤離它 {v}',f_fall:'今天最低價要再跌 {v}%',f_hit:'已經跌到',trades:'{n} 筆',t_d:'日線（近 3 年）',t_m:'月線',t_y:'年線（每年一根）',emaLbl:'EMA 線（用逗號分開，例如 5,10,20,50）：',show:'顯示',
@@ -437,9 +437,9 @@ function renderDash(){
   const cell=(v,on)=>on?`<span class="num">${t('c_hold')}</span>`:v==null?'<span class="num mute">—</span>':v<=0?`<span class="num dn">${t('reach')}</span>`:`<span class="num ${v<.15?'dn':'mute'}">${(v*100).toFixed(0)}%</span>`;
   const bcell=b=>b==='high'?`<span class="num dn">${t('bl_high')}</span>`:b==='low'?`<span class="num up">${t('bl_low')}</span>`:b==='mid'?`<span class="num mute">${t('bl_mid')}</span>`:'<span class="num mute">—</span>';
   {const h=document.querySelector('h2[data-t="h_all"]'),n=D.products.length;if(h)h.textContent=t('h_all')+(LANG==='en'?` (${n})`:LANG==='hant'?`（${n} 個）`:`（${n} 个）`)}
-  $('cats').innerHTML=D.cats.map(c=>{const PS=D.products.filter(p=>p.cat===c),hb=PS.some(p=>p.bl);return `<div class="cat${hb?' b3':''}"><h3>${esc(catName(c))} <small>(${PS.length})</small></h3><div class="ch"><span></span><span>${t('c_pin')}</span><span>${t('c_year')}</span>${hb?`<span title="${t('bl_tip')}">${t('c_buf')}</span>`:''}</div>${PS.map(p=>{
+  $('cats').innerHTML=D.cats.map(c=>{const PS=D.products.filter(p=>p.cat===c),hb=PS.some(p=>p.bl);return `<div class="cat${hb?' b3':''}"><h3>${esc(catName(c))} <small>(${PS.length})</small></h3><div class="ch"><span></span><span>${t('c_close')}</span><span>${t('c_pin')}</span><span>${t('c_year')}</span>${hb?`<span title="${t('bl_tip')}">${t('c_buf')}</span>`:''}</div>${PS.map(p=>{
     const g=p.min10>0?fallPct(p.low,p.min10*PR.risk/100):null,y=p.yema?fallPct(p.c,p.yema*ylim()):null;
-    return `<a href="#p-${esc(p.s)}"><span><b>${esc(nm(p))}</b> <span class="mute">${esc(p.s)}</span></span>${cell(g,open.has(p.s))}${cell(y,false)}${hb?bcell(p.bl):''}</a>`}).join('')}</div>`}).join('');
+    return `<a href="#p-${esc(p.s)}"><span><b>${esc(nm(p))}</b> <span class="mute">${esc(p.s)}</span></span><span class="num" title="${esc(p.d)}">${fmt(p.c)}</span>${cell(g,open.has(p.s))}${cell(y,false)}${hb?bcell(p.bl):''}</a>`}).join('')}</div>`}).join('');
 }
 // ---------- 参数 ----------
 function showP(){$('pline').innerHTML=[t('pl_mar',{v:PR.mar}),t('pl_pin',{r:PR.risk,tp:PR.tp,e:PR.ema>0?PR.ema+'%':t('noLook')}),t('pl_year',{e:PR.yema>0?PR.yema+'%':t('noLook'),l:PR.ylow,tp:PR.ytp})].map(s=>`<span>${esc(s)}</span>`).join('')+'<span id="prog"></span>';
